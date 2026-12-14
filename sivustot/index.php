@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kaapo Kivijärvi | Portfolio</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 
@@ -37,10 +37,11 @@
                 deserunt mollit anim id est laborum.
             </p>
         </header>
-
         <section>
             <article class="article">
-
+                <h1>
+                    Projektit
+                </h1>
 
                 <!-- Slideshow container -->
                 <div class="slideshow-container">
@@ -54,7 +55,7 @@
 
                     <div class="mySlides fade">
                         <div class="numbertext">2 / 3</div>
-                        <img src="../img/pasi.png"" style="width:100%">
+                        <img src="../img/pasi.png" style=" width:100%">
                         <div class="Projekti-teksti">Caption Two</div>
                     </div>
 
@@ -76,15 +77,47 @@
                     <span class="dot" onclick="currentSlide(2)"></span>
                     <span class="dot" onclick="currentSlide(3)"></span>
                 </div>
+            </article>
 
 
+
+
+
+
+
+            <article>
+                <h1>
+                    Osaaminen
+                </h1>
+            </article>
+
+
+
+            <article>
+                <h1>
+                    Koulutus ja kokemus
+                </h1>
+            </article>
+
+
+
+
+            <article>
+                <h1>
+                    Ota yhteyttä
+                </h1>
             </article>
         </section>
 
 
 
         <footer>
-            © 2026 Kaapo Kivijärvi. Kaikki oikeudet pidätetään.
+            <div class="footer">
+                <p class="footer-copyright">
+                    © 2026 Kaapo Kivijärvi. Kaikki oikeudet pidätetään.
+                </p>
+                <a href="https://github.com/Kapelli">GitHub</a>
+            </div>
         </footer>
     </main>
 

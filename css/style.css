@@ -3,10 +3,11 @@
     /* 
     Värit
     */
-    --tausta: rgb(19, 19, 17);
+    --tausta: #2B2D31;
     --darkgray: #414141;
     --gray: rgb(153, 153, 153);
-    --text: white;
+    --text: #D9DADC;
+    --valitostikkovari: #ffc93c;
 
 
     /* 
@@ -18,6 +19,7 @@
     Tekstit koot
     */
     --otsikko: 5em;
+    --valitostikko:3em;
 
 }
 
@@ -49,7 +51,7 @@ main {
     padding-top: 30px;
     padding-bottom: 30px;
     border-bottom: 1px solid var(--darkgray);
-    background-color: rgb(19, 19, 17, 0.5);
+    background-color: #2B2D3180;
 }
 
 .Navbar a {
@@ -95,8 +97,17 @@ Projektit
 ------------------------------------------*/
 
 
+h1{
+    font-size: var(--valitostikko);
+    font-family: var(--mainfont);
+    color: var(--valitostikkovari);
+}
 
-
+article{
+    padding-top: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--darkgray);
+}
 
 
 
@@ -112,14 +123,27 @@ Projektit
 
 
 footer {
-    color: var(--gray);
     padding-top: 50px;
     padding-bottom: 50px;
     border-top: 1px solid var(--darkgray);
-    background-color: rgb(19, 19, 17, 0.5);
 }
 
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
+.footer-copyright {
+    color: var(--gray);
+    margin: 0;
+}
+
+footer a {
+    color: var(--gray);
+    text-decoration: none;
+    font-family: var(--mainfont);
+}
 
 /*-------------------------------
 
