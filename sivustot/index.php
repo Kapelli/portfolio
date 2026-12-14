@@ -54,10 +54,16 @@
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                                <a class="prev" onclick="plusSlides(-1)">
+                                    <span class="nuoli-animaatio">&#10094;</span>
+                                </a>
+
                                 <img src="../img/testikuva.png">
                                 <!-- Next and previous buttons -->
-                                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+                                <a class="next" onclick="plusSlides(1)">
+                                    <span class="nuoli-animaatio">&#10095;</span>
+                                </a>
                             </div>
 
                             <div style="text-align:center">
@@ -224,13 +230,9 @@
                                     </div>
                                 </div>
                             </div>
-
-
-
-
-
-
-
+                        </div>
+                    </div>
+                </div>
             </article>
 
 

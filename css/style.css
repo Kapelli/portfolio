@@ -46,13 +46,16 @@ main {
 
 .Navbar {
     position: sticky;
+    top: 0;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     justify-content: space-between;
     padding-top: 30px;
     padding-bottom: 30px;
     border-bottom: 1px solid var(--darkgray);
-    /* background-color: #2B2D3180; */
+    z-index: 9999;
+    background-color: var(--tausta);
 }
 
 .Navbar a {
@@ -175,7 +178,7 @@ SLIDESHOW
 }
 
 
-.slideshow-sisalto{
+.slideshow-sisalto {
     margin-top: 40px;
     margin-bottom: 40px;
 }
@@ -197,15 +200,15 @@ SLIDESHOW
     background-color: rgba(0, 0, 0, 0.1);
     align-items: center;
     justify-content: center;
-    padding: 55px;
+    padding: 60px;
     border: 1px solid gray;
-    max-width: 150px;
+    max-width: 155px;
 }
 
 .prev:hover,
 .next:hover {
     font-size: 8em;
- background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .seuraavanappi {
@@ -265,4 +268,30 @@ SLIDESHOW
     to {
         opacity: 1
     }
+}
+
+
+/*
+ANIMAATIOT JOS JAKSAN TEHDÄ
+*/
+
+@keyframes PulseAnimation {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.nuoli-animaatio {
+    animation-name: PulseAnimation;
+    animation-duration: 2s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-fill-mode: both;
 }
