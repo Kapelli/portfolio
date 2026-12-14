@@ -3,6 +3,7 @@
     /* 
     Värit
     */
+    --tausta: rgb(19, 19, 17);
     --darkgray: #414141;
     --gray: rgb(153, 153, 153);
     --text: white;
@@ -24,12 +25,12 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #131311;
-
+    background-color: var(--tausta)
 }
 
 main {
     max-width: 1450px;
+    width: 80%;
 
     /* Keskeittää sisällön keskelle*/
     margin: 0 auto;
@@ -43,6 +44,8 @@ main {
     justify-content: space-between;
     padding-top: 30px;
     padding-bottom: 30px;
+    border-bottom: 1px solid var(--darkgray);
+    background-color: rgb(19, 19, 17, 0.5);
 }
 
 .Navbar a {
@@ -59,7 +62,6 @@ main {
 }
 
 header {
-    border-top: 1px solid var(--darkgray);
     border-bottom: 1px solid var(--darkgray);
     display: flex;
     flex-direction: row;
@@ -79,6 +81,24 @@ header {
 }
 
 .TietoaTeksti {
+    margin: 0 auto;
     color: var(--text);
     font-family: var(--mainfont);
+}
+
+/*------------------------------------------
+Projektit
+------------------------------------------*/
+
+.Projektit {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 200px;
+}
+
+.ProjektiButton {
+    width: 350px;
+    height: 350px;
+    background-color: black;
 }

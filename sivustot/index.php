@@ -36,12 +36,33 @@
                 fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
                 deserunt mollit anim id est laborum.
             </p>
-
         </header>
 
+        <section>
+            <article class="article">
+                <h1>Projektit</h1>
+                <div class="Projektit">
+                    <button class="ProjektiButton">
+                        TESTI
+                    </button>
+                    <button class="ProjektiButton">
+                        TESTI
+                    </button>
+                    <button class="ProjektiButton">
+                        TESTI
+                    </button>
+                </div>
+            </article>
+        </section>
 
 
+
+        <footer>
+            © 2026 Kaapo Kivijärvi. Kaikki oikeudet pidätetään.
+        </footer>
     </main>
+
+    <script src="../js/script.js"></script>
 </body>
 
 </html>
