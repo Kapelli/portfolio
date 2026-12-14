@@ -7,7 +7,7 @@
     --darkgray: #414141;
     --gray: rgb(153, 153, 153);
     --text: #D9DADC;
-    --h1: #ffc93c;
+    --h1: #9460f3;
 
 
     /* 
@@ -52,7 +52,7 @@ main {
     padding-top: 30px;
     padding-bottom: 30px;
     border-bottom: 1px solid var(--darkgray);
-    background-color: #2B2D3180;
+    /* background-color: #2B2D3180; */
 }
 
 .Navbar a {
@@ -161,9 +161,7 @@ SLIDESHOW
 
 /* Slideshow container */
 .slideshow-container {
-    max-width: 1200px;
     position: relative;
-
 }
 
 /* Hide the images by default */
@@ -171,41 +169,60 @@ SLIDESHOW
     display: none;
 }
 
-.mySlides img{
+.mySlides img {
     border: 1px solid var(--h1);
+    width: 80%;
 }
 
 /* Next & previous buttons */
 .prev,
 .next {
     cursor: pointer;
-    position: absolute;
-    top: 50%;
     width: auto;
-    margin-top: -22px;
-    padding: 16px;
     color: white;
     font-weight: bold;
     font-size: 18px;
     transition: 0.6s ease;
-    border-radius: 0 3px 3px 0;
     user-select: none;
 }
 
-/* Position the "next button" to the right */
-.next {
-    right: 0;
-    border-radius: 3px 0 0 3px;
+
+.seuraavanappi {
+    display: flex;
+    flex-direction: row;
 }
+
+.next {
+    display: flex;
+    height: 700px;
+    font-size: 5em;
+    background-color: rgba(0, 0, 0, 0.1);
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.prev{
+
+    display: flex;
+    height: 700px;
+    font-size: 5em;
+    background-color: rgba(0, 0, 0, 0.3);
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+
+}
+
 
 /* On hover, add a black background color with a little bit see-through */
 .prev:hover,
 .next:hover {
-    background-color: rgba(0, 0, 0, 0.8);
+
 }
 
 
-.Projekti-teksti h2{
+.Projekti-teksti h2 {
     color: white;
 }
 
@@ -213,7 +230,7 @@ SLIDESHOW
     margin: 0;
     color: var(--text);
     font-family: var(--mainfont);
-    width: 50%;
+    width: 40%;
     text-align: left;
 }
 
@@ -228,7 +245,7 @@ SLIDESHOW
     height: 15px;
     width: 15px;
     margin: 0 2px;
-    background-color: #bbb;
+    background-color: #5b1792;
     border-radius: 50%;
     display: inline-block;
     transition: background-color 0.6s ease;

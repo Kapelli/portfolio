@@ -48,7 +48,13 @@
 
                     <!-- Full-width images with number and caption text -->
                     <div class="mySlides fade">
-                        <img src="../img/testikuva.png" style="width:100%">
+                        <div class="seuraavanappi">
+                            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                            <img src="../img/testikuva.png">
+                            <!-- Next and previous buttons -->
+                            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+                        </div>
+
                         <div style="text-align:center">
                             <span class="dot" onclick="currentSlide(1)"></span>
                             <span class="dot" onclick="currentSlide(2)"></span>
@@ -86,22 +92,49 @@
                     </div>
 
                     <div class="mySlides fade">
-                        <div class="numbertext">2 / 3</div>
-                        <img src="../img/testikuva.png" style=" width:100%">
-                        <div class="Projekti-teksti">Caption Two</div>
+                        <img src="../img/testikuva.png">
+                        <div style="text-align:center">
+                            <span class="dot" onclick="currentSlide(1)"></span>
+                            <span class="dot" onclick="currentSlide(2)"></span>
+                            <span class="dot" onclick="currentSlide(3)"></span>
+                        </div>
+                        <div class="numbertext">
+                            02 / Projekti
+                        </div>
+                        <div class="Projekti-teksti">
+                            <h2>Sählyn tulospalvelu</h2>
+                            <div class="projekti-sisalto">
+                                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien
+                                    vitae
+                                    pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo
+                                    eu
+                                    aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
+                                    egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit
+                                    semper
+                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
+                                    himenaeos.
+
+                                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien
+                                    vitae
+                                    pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo
+                                    eu
+                                    aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
+                                    egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit
+                                    semper
+                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
+                                    himenaeos
+                                </p>
+                                <!-- TODO LISÄTÄ KEHITYSESSÄ KÄYTETYT TEKNOLOGIA -->
+                            </div>
+                        </div>
                     </div>
 
                     <div class="mySlides fade">
                         <div class="numbertext">3 / 3</div>
-                        <img src="../img/testikuva.png" style="width:100%">
+                        <img src="../img/testikuva.png">
                         <div class="Projekti-teksti">Caption Three</div>
                     </div>
-
-                    <!-- Next and previous buttons -->
-                    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                    <a class="next" onclick="plusSlides(1)">&#10095;</a>
                 </div>
-                <br>
 
 
 
