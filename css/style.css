@@ -36,8 +36,8 @@ body {
 }
 
 main {
-    max-width: 1550px;
-    width: 80%;
+    max-width: 1300px;
+    width: 90%;
 
     /* Keskeittää sisällön keskelle*/
     margin: 0 auto;
@@ -51,8 +51,8 @@ main {
     display: flex;
     justify-content: center;
     justify-content: space-between;
-    padding-top: 30px;
-    padding-bottom: 30px;
+    padding-top: 40px;
+    padding-bottom: 40px;
     border-bottom: 1px solid var(--darkgray);
     z-index: 9999;
     background-color: var(--tausta);
@@ -63,6 +63,7 @@ main {
     text-transform: uppercase;
     text-decoration: none;
     font-family: var(--mainfont);
+    font-size: 1.25em;
 }
 
 .NavbarSisalto {
@@ -76,6 +77,8 @@ header {
     display: flex;
     flex-direction: row;
     align-items: center;
+    padding-bottom: 50px;
+    padding-top: 50px;
 }
 
 .HeaderNimi {
@@ -174,7 +177,9 @@ SLIDESHOW
 
 .mySlides img {
     border: 1px solid var(--h1);
-    width: 80%;
+    width: 1000px;
+    height: 600px;
+
 }
 
 
@@ -195,14 +200,14 @@ SLIDESHOW
     transition: 0.3s ease-out;
     user-select: none;
     display: flex;
-    height: 700px;
+    height: 600px;
     font-size: 5em;
     background-color: rgba(0, 0, 0, 0.1);
     align-items: center;
     justify-content: center;
-    padding: 60px;
+    padding: 55px;
     border: 1px solid gray;
-    max-width: 155px;
+    max-width: 150px;
 }
 
 .prev:hover,
