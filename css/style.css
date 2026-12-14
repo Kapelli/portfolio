@@ -1,4 +1,84 @@
-html {
+:root {
+
+    /* 
+    Värit
+    */
+    --darkgray: #414141;
+    --gray: rgb(153, 153, 153);
+    --text: white;
+
+
+    /* 
+    Fontit
+    */
+    --mainfont: "Segoe UI", sans-serif;
+
+    /* 
+    Tekstit koot
+    */
+    --otsikko: 5em;
+
+}
+
+
+body {
     margin: 0;
     padding: 0;
+    background-color: #131311;
+
+}
+
+main {
+    max-width: 1450px;
+
+    /* Keskeittää sisällön keskelle*/
+    margin: 0 auto;
+
+}
+
+.Navbar {
+    position: sticky;
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.Navbar a {
+    color: var(--gray);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: var(--mainfont);
+}
+
+.NavbarSisalto {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+}
+
+header {
+    border-top: 1px solid var(--darkgray);
+    border-bottom: 1px solid var(--darkgray);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.HeaderNimi {
+    color: var(--text);
+    font-size: var(--otsikko);
+    font-family: var(--mainfont);
+}
+
+.HeaderNimiKeskitys {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+}
+
+.TietoaTeksti {
+    color: var(--text);
+    font-family: var(--mainfont);
 }
