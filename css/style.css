@@ -4,7 +4,15 @@ TODO
 
 --------------------------------------------------------*/
 
+/* <weight>: Use a value from 100 to 900
+ <uniquifier>: Use a unique and descriptive class name */
 
+.inter-uniquifier> {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+}
 
 :root {
 
@@ -21,20 +29,23 @@ TODO
     /* 
     Fontit
     */
-    --mainfont: "Segoe UI", sans-serif;
+    --mainfont: "Inter", sans-serif;
 
     /* 
     Tekstit koot
     */
-    --otsikko: 5em;
+    --otsikko: 6em;
     --valiostikko: 3em;
     --valiotsikko2: 2em;
     --normiteksti: 1em
 }
 
 * {
-    box-sizing: border-box
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
 }
+
+
 
 
 body {
@@ -50,6 +61,7 @@ main {
     /* Keskeittää sisällön keskelle*/
     margin: 0 auto;
 
+
 }
 
 .Navbar {
@@ -63,15 +75,15 @@ main {
     padding-bottom: 40px;
     border-bottom: 1px solid var(--darkgray);
     z-index: 9999;
-    background-color: var(--tausta);
+    background-color: var(--tausta)
 }
 
 .Navbar a {
     color: var(--gray);
     text-transform: uppercase;
     text-decoration: none;
-    font-family: var(--mainfont);
-    font-size: 1.25em;
+    font-size: 0.9em;
+    font-weight: 800px;
 }
 
 .NavbarSisalto {
@@ -93,6 +105,7 @@ header {
     color: var(--text);
     font-size: var(--otsikko);
     font-family: var(--mainfont);
+    font-weight: 600;
 }
 
 .HeaderNimiKeskitys {
@@ -385,13 +398,76 @@ KOULUTUS
 
 -----------------------------*/
 
-.Koulutu-tiedot-keskitys{
+.Koulutu-tiedot-keskitys {
     display: flex;
-    align-items: center;
+    gap: 300px;
+}
+
+.Koulutu-tiedot-keskitys h3 {
+    color: var(--text);
+    font-family: var(--mainfont);
+}
+
+.Koulutu-tiedot-keskitys h4 {
+    color: var(--text);
+    font-family: var(--mainfont);
+}
+
+.Koulutu-tiedot-keskitys p {
+    color: var(--text);
+    font-family: var(--mainfont);
+}
+
+ol {
+    text-decoration: none;
 }
 
 
 
+
+
+/*-----------------------------------------
+
+FORM
+
+-----------------------------------------*/
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+
+
+.virhe {
+    display: block;
+    color: #ff5555;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.onnistui {
+    color: #4caf50;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.Ota-yhteytta {
+    margin-bottom: 0px;
+}
+
+.Laheta-viesti {
+    color: white;
+    border-bottom: 1px solid var(--darkgray);
+}
+
+.yhteyden-otto-keskitys {
+    display: flex;
+    flex-direction: row;
+}
 
 
 /*
