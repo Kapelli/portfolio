@@ -16,9 +16,9 @@
                 <a href="index.php">Kaapo</a>
             </div>
             <div class="NavbarSisalto">
-                <a href="index.php">Työnäytteet</a>
+                <a href="index.php">Projektit</a>
                 <a href="index.php">Osaaminen</a>
-                <a href="index.php">Tausta</a>
+                <a href="index.php">Koulutus</a>
                 <a href="index.php">Yhteystiedot</a>
             </div>
         </div>
@@ -65,12 +65,6 @@
                                     <span class="nuoli-animaatio">&#10095;</span>
                                 </a>
                             </div>
-
-                            <div style="text-align:center">
-                                <span class="dot" onclick="currentSlide(1)"></span>
-                                <span class="dot" onclick="currentSlide(2)"></span>
-                                <span class="dot" onclick="currentSlide(3)"></span>
-                            </div>
                         </div>
                         <div class="numbertext">
                             01 / Projekti
@@ -78,29 +72,18 @@
                         <div class="Projekti-teksti">
                             <h2>Pimeäverkko</h2>
                             <div class="projekti-sisalto">
-                                <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex
-                                    sapien
-                                    vitae
-                                    pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus
-                                    leo
-                                    eu
-                                    aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-                                    egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit
-                                    semper
-                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
-                                    himenaeos.
+                                <p>
+                                    Pimeäverkko on keskustelusovellus, jossa käyttäjät voivat luoda julkaisuja,
+                                    osallistua keskusteluihin sekä luoda ja hallita omia ryhmiään.
+                                    Sovelluksen tarkoituksena on tarjota käyttäjille yhteisöllinen ympäristö,
+                                    jossa he voivat jakaa ajatuksiaan, keskustella eri aiheista ja olla
+                                    vuorovaikutuksessa muiden käyttäjien kanssa.
 
-                                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex
-                                    sapien
-                                    vitae
-                                    pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus
-                                    leo
-                                    eu
-                                    aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum
-                                    egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit
-                                    semper
-                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
-                                    himenaeos
+                                    <br><br>
+
+                                    Projekti on toteutettu käyttäen HTML-, CSS- ja JavaScript-tekniikoita
+                                    käyttöliittymän rakentamiseen sekä PHP:tä ja MySQL-tietokantaa
+                                    palvelinpuolen toiminnallisuuksiin ja tietojen tallentamiseen.
                                 </p>
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
@@ -280,9 +263,36 @@
 
 
             <article>
+
                 <h1>
-                    Koulutus ja kokemus
+                    Koulutus
                 </h1>
+                <div class="Koulutu-tiedot-keskitys">
+                    <span class="koulutus-tiedot">
+                        <h3>Ammattikoulu</h3>
+                        <ol>
+                            <li>
+                                <p>Opiskelija</p>
+                                <h4>Samiedu</h3>
+                                    <p>Tieto- ja viestintätekniikka</p>
+                                    <p>Ohjelmistokehittäjä</p>
+                            </li>
+                        </ol>
+                    </span>
+                    <span class="koulutus-tiedot">
+                        <h3>Lukio</h3>
+                        <ol>
+                            <li>
+                                <p>Opiskelija</p>
+                                <h4>Savonlinna Lyseon Lukio</h3>
+                                    <p>Ylioppilastutkinto</p>
+                            </li>
+                        </ol>
+                    </span>
+                </div>
+
+
+
             </article>
 
 

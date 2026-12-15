@@ -242,17 +242,6 @@ SLIDESHOW
     color: var(--h1);
 }
 
-/* The dots/bullets/indicators */
-.dot {
-    cursor: pointer;
-    height: 15px;
-    width: 15px;
-    margin: 20px 2px;
-    background-color: #5b1792;
-    border-radius: 50%;
-    display: inline-block;
-    transition: background-color 0.6s ease;
-}
 
 .active,
 .dot:hover {
@@ -280,7 +269,7 @@ SLIDESHOW
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    gap: 60px;
+    gap: 200px;
     width: 100%;
 }
 
@@ -383,6 +372,25 @@ SLIDESHOW
     color: white;
     text-decoration: none;
 }
+
+
+
+
+
+
+
+/*-----------------------------
+
+KOULUTUS
+
+-----------------------------*/
+
+.Koulutu-tiedot-keskitys{
+    display: flex;
+    align-items: center;
+}
+
+
 
 
 
