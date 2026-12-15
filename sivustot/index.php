@@ -102,7 +102,37 @@
                                     vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos
                                     himenaeos
                                 </p>
-                                <!-- TODO LISÄTÄ KEHITYSESSÄ KÄYTETYT TEKNOLOGIA -->
+                                <div class="teknologiat-linkki">
+                                    <div class="Teknologia">
+                                        <span class="TeknolgiaKuvaTeksti">
+                                            <img src="../img/html.png" alt="">
+                                            <p>HTML</p>
+                                        </span>
+                                        <span class="TeknolgiaKuvaTeksti">
+                                            <img src="../img/css.png" alt="">
+                                            <p>CSS</p>
+                                        </span><span class="TeknolgiaKuvaTeksti">
+                                            <img src="../img/js.png" alt="">
+                                            <p>JavaScript</p>
+                                        </span><span class="TeknolgiaKuvaTeksti">
+                                            <img src="../img/programing.png" alt="">
+                                            <p>PHP</p>
+                                        </span>
+                                        </span><span class="TeknolgiaKuvaTeksti">
+                                            <img src="../img/logo-mysql-170x115.png" alt="">
+                                            <p>MySQL</p>
+                                        </span>
+                                    </div>
+                                    <span class="linkkiSivustolleKeskitys">
+                                        <span class="linkkiSivustolleSivusto">
+                                            <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
+                                        </span>
+                                        <span class="linkkiSivustolle">
+                                            <img src="../img/github.png" alt="">
+                                            <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
+                                        </span>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
