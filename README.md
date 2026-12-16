@@ -26,7 +26,7 @@ database/    Tietokantayhteys (db.php) ja taulun luontilause (portfolio.sql)
 components/  Uudelleenkäytettävät osat (navbar.php)
 img/         Kuvat ja logot
 js/          JavaScript
-public/      Sivun pääsivu (index.php)
+sivustot/      Sivun pääsivu (index.php)
 ```
 
 ## Asennus paikallisesti
