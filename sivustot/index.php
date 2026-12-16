@@ -92,7 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaapo Kivijärvi | Portfolio</title>
     <link rel="stylesheet" href="../css/style.css">
-
+    <link rel="icon" type="image/x-icon" href="../img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -108,19 +108,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <header id="top">
             <div class="HeaderNimiKeskitys">
                 <h1 class="HeaderNimi">
-                    Kaapo Kivijärvi
+
+                    <span class="tekstin-korostus">
+                        Kaapo
+                    </span>
+                    Kivijärvi
                 </h1>
             </div>
             <p class="TietoaTeksti">
-                Hei, olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta. Suunnittelen ja touteutan
-                verkkosivuja.
+                Hei! Olen Kaapo Kivijärvi. Olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta.
+                Toteutan verkkosivuja frontend- että backend-puolella. Frontend-ehitysessä äytän HTML-, CSS- ja
+                JavaScript-teknologioita, kun taas backkend-puolella hyödynnän PHP:tä ja MySQL-tietokantoja Olen
+                myös
+                perehtynyt toteuttamaan pieniä projekteja käyttäen Python -koodikieltä.
             </p>
+            <span class="Napit-sivustolle-keskitys">
+                <span class="Napit-sivustolle">
+                    <a href="#projektit">Projektit</a>
+                </span>
+                <span class="Napit-sivustolle">
+                    <a href="#yhteydenotto">Ota yhteyttä</a>
+                </span>
         </header>
         <section>
             <article id="projektit">
-                <h1>
-                    Projektit
-                </h1>
+                <span class="projektit">
+                    <h1>
+                        Projektit
+                    </h1>
+                    <p>
+                        Alla näet minun luomia projekteja.
+                    </p>
+
+                </span>
 
                 <!-- Slideshow container -->
                 <div class="slideshow-container">
@@ -134,14 +154,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             <div class="seuraavanappi">
                                 <a class="prev" onclick="plusSlides(-1)">
-                                    <span class="nuoli-animaatio">&#10094;</span>
+                                    <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </a>
 
                                 <img src="../img/pimeaverkko.png" alt="Pimeäverkko">
                                 <!-- Next and previous buttons -->
 
                                 <a class="next" onclick="plusSlides(1)">
-                                    <span class="nuoli-animaatio">&#10095;</span>
+                                    <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </a>
                             </div>
                         </div>
@@ -207,14 +227,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             <div class="seuraavanappi">
                                 <a class="prev" onclick="plusSlides(-1)">
-                                    <span class="nuoli-animaatio">&#10094;</span>
+                                    <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </a>
 
                                 <img src="../img/pimeaverkko.png" alt="Salibandyn tulospalvelu">
                                 <!-- Next and previous buttons -->
 
                                 <a class="next" onclick="plusSlides(1)">
-                                    <span class="nuoli-animaatio">&#10095;</span>
+                                    <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </a>
                             </div>
                         </div>
@@ -276,14 +296,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             <div class="seuraavanappi">
                                 <a class="prev" onclick="plusSlides(-1)">
-                                    <span class="nuoli-animaatio">&#10094;</span>
+                                    <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </a>
 
                                 <img src="../img/Screenshot 2026-12-16 191534.png" alt="Tasohyppely peli">
                                 <!-- Next and previous buttons -->
 
                                 <a class="next" onclick="plusSlides(1)">
-                                    <span class="nuoli-animaatio">&#10095;</span>
+                                    <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </a>
                             </div>
                         </div>
@@ -498,10 +518,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-            <article class="Yhteydenotto-form" id="yhteystiedot">
+            <article class="Yhteydenotto-form" id="yhteydenotto">
 
                 <div class="yhteydenotto-otsikko">
-                    <h1 class="Ota-yhteytta">Ota yhteyttä.</h1>
+                    <h1 class="Ota-yhteytta">Ota yhteyttä</h1>
                     <p>Ota yhteyttä sähköpostitse tai puhelimitse.</p>
                 </div>
 
@@ -564,7 +584,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
                     <!-- Yhteystiedot -->
-                    <div class="yhteystiedot">
+                    <div class="yhteystiedot" id="yhteystiedot">
 
                         <div class="yhteystieto">
                             <h3>SÄHKÖPOSTI</h3>

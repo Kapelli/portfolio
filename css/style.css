@@ -98,6 +98,7 @@ Valikko
 }
 
 .Navbar a {
+    display: inline-block;
     color: var(--gray);
     text-transform: uppercase;
     text-decoration: none;
@@ -109,6 +110,12 @@ Valikko
 /* Linkki muuttuu violetiksi, kun hiiri on päällä */
 .Navbar a:hover {
     color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.Navbar a:active {
+    color: var(--h1);
+    transform: translateY(2px);
 }
 
 /* Nimi on valkoinen */
@@ -118,6 +125,12 @@ Valikko
 
 .NavbarNimi a:hover {
     color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.NavbarNimi a:active {
+    color: var(--h1);
+    transform: translateY(2px);
 }
 
 .NavbarSisalto {
@@ -137,6 +150,7 @@ Valikko
     background: none;
     border: none;
     cursor: pointer;
+    transition: transform 0.2s ease;
 }
 
 .NavbarBurger span {
@@ -147,7 +161,16 @@ Valikko
     transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
-.NavbarBurger:hover span {
+.NavbarBurger:hover {
+    transform: translateY(-2px);
+}
+
+.NavbarBurger:active {
+    transform: translateY(2px);
+}
+
+.NavbarBurger:hover span,
+.NavbarBurger:active span {
     background-color: var(--h1);
 }
 
@@ -191,10 +214,65 @@ header {
     line-height: 1.7;
 }
 
+.tekstin-korostus {
+    background-color: var(--h1);
+    color: var(--tausta);
+    border-radius: 30px;
+    corner-shape: squircle;
+    /* joku tiktokista opittu asia, tekee border-radiuksesta paremman */
+}
+
+
+.Napit-sivustolle {
+    padding: 12px 18px;
+    background-color: var(--h1);
+    border: 1px solid var(--h1);
+    transition: 0.2s ease;
+    position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
+}
+
+.Napit-sivustolle:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.Napit-sivustolle:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
+}
+
+.Napit-sivustolle a {
+    color: black;
+    text-decoration: none;
+}
+
+.Napit-sivustolle-keskitys {
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.Napit-sivustolle-keskitys a {
+    color: black;
+    text-decoration: none;
+}
 /*------------------------------------------
 Projektit
 ------------------------------------------*/
 
+.projektit p {
+    flex: 1;
+    margin: 0;
+    color: var(--text);
+    font-family: var(--mainfont);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
 h1 {
     margin: 0 0 30px 0;
@@ -243,6 +321,12 @@ footer a {
 
 footer a:hover {
     color: var(--h1);
+    transform: translateY(-2px);
+}
+
+footer a:active {
+    color: var(--h1);
+    transform: translateY(2px);
 }
 
 
@@ -330,6 +414,27 @@ SLIDESHOW
 .next:hover {
     color: var(--h1);
     background-color: var(--nuoli-hover);
+}
+
+.prev:active,
+.next:active {
+    color: var(--h1);
+    background-color: var(--nuoli-hover);
+}
+
+.nuoli-animaatio {
+    display: inline-block;
+    transition: 0.2s ease;
+}
+
+.prev:hover .nuoli-animaatio,
+.next:hover .nuoli-animaatio {
+    transform: translateY(-2px);
+}
+
+.prev:active .nuoli-animaatio,
+.next:active .nuoli-animaatio {
+    transform: translateY(2px);
 }
 
 .seuraavanappi {
@@ -456,9 +561,9 @@ SLIDESHOW
     border: 1px solid var(--reunus);
     padding: 5px 12px 5px 5px;
     transition: 0.2s ease;
-
-    /* Tarvitaan, jotta linkin klikattava alue voi levitä koko napin kokoiseksi */
     position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
 }
 
 .linkkiSivustolle:hover {
@@ -466,6 +571,17 @@ SLIDESHOW
     background-color: var(--violetti-tausta);
     filter: brightness(1.1);
     transform: translateY(-2px);
+}
+
+.linkkiSivustolle:active {
+    border-color: var(--h1);
+    background-color: var(--violetti-tausta);
+    transform: translateY(2px);
+}
+
+.linkkiSivustolle:hover a,
+.linkkiSivustolle:active a {
+    color: var(--h1);
 }
 
 /* Linkistä tulee koko napin kokoinen klikattava alue (molemmille napeille) */
@@ -490,11 +606,18 @@ SLIDESHOW
     border: 1px solid var(--h1);
     transition: 0.2s ease;
     position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
 }
 
 .linkkiSivustolleSivusto:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
+}
+
+.linkkiSivustolleSivusto:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
 }
 
 .linkkiSivustolleSivusto a {
@@ -556,18 +679,15 @@ OSAAMINEN
     flex-direction: row;
     align-items: center;
     justify-content: center;
-
     gap: 12px;
     padding: 12px 18px;
-
     border: 1px solid var(--darkgray);
-    border-radius: 10px;
-
+    border-radius: 30px;
+    corner-shape: squircle;
     color: var(--text);
     font-family: var(--mainfont);
     font-size: 0.95em;
     font-weight: 700;
-
     transition: 0.2s ease;
 }
 
@@ -575,7 +695,6 @@ OSAAMINEN
 .osaaminen-kortti img {
     width: 23px;
     height: 23px;
-
     object-fit: contain;
     border: none;
 }
@@ -739,11 +858,18 @@ YHTEYDENOTTO
 
     cursor: pointer;
     transition: 0.2s ease;
+    border-radius: 30px;
+    corner-shape: squircle;
 }
 
 .laheta-painike:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
+}
+
+.laheta-painike:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
 }
 
 .form-kentta .virhe {
@@ -796,6 +922,7 @@ YHTEYDENOTTO
 }
 
 .yhteystieto a {
+    display: inline-block;
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: 0.2s ease;
@@ -803,6 +930,12 @@ YHTEYDENOTTO
 
 .yhteystieto a:hover {
     color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.yhteystieto a:active {
+    color: var(--h1);
+    transform: translateY(2px);
 }
 
 
@@ -957,4 +1090,35 @@ RESPONSIIVISUUS
         flex-direction: column;
         gap: 15px;
     }
+}
+
+
+
+@keyframes vasen-nappi {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateX(-10px); }
+}
+
+.nuoli-animaatio-vasen {
+  animation-name: vasen-nappi;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
+@keyframes oikea-nappi {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateX(10px); }
+}
+
+.nuoli-animaatio-oikea {
+  animation-name: oikea-nappi;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: both;
 }
