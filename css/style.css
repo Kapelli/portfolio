@@ -1,4 +1,1143 @@
+:root {
+
+    /* 
+    Värit
+    */
+    --tausta: #0d0b0f;
+    --darkgray: #2e2e34;
+    --gray: #9c9ca6;
+    --text: #e4e4e8;
+    --valkoinen: #ffffff;
+
+    /* Violetti tärkeille asioille */
+    --h1: #ad81ff;
+    --h2: var(--valkoinen);
+    --violetti-tausta: rgba(148, 96, 243, 0.1);
+
+    /* Kuvien, nappien ja korttien reunat */
+    --reunus: #4a4a53;
+    --nuoli: rgba(0, 0, 0, 0.3);
+    --nuoli-hover: rgba(148, 96, 243, 0.25);
+
+    /* Lomake */
+    --painike-teksti: var(--tausta);
+    --virhe: #ff6b6b;
+
+
+    /* 
+    Fontit
+    */
+    --mainfont: "Inter", sans-serif;
+
+    /* 
+    Tekstit koot
+    */
+    --otsikko: 6em;
+    --valiostikko: 3em;
+    --valiotsikko2: 2em;
+    --normiteksti: 1em;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+
 html {
+    /* Pehmeä vieritys valikon linkeistä */
+    scroll-behavior: smooth;
+
+    /* Jättää tilaa kiinteälle valikolle, ettei otsikko jää sen alle */
+    scroll-padding-top: 100px;
+}
+
+body {
     margin: 0;
     padding: 0;
+    background-color: var(--tausta);
+}
+
+/* Violetti tekstin valinta */
+::selection {
+    background-color: var(--h1);
+    color: var(--tausta);
+}
+
+/* Näppäimistöllä liikkuvalle näkyvä reunus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--h1);
+    outline-offset: 3px;
+}
+
+main {
+    max-width: 1300px;
+    width: 90%;
+
+    /* Keskeittää sisällön keskelle*/
+    margin: 0 auto;
+}
+
+/*------------------------------------------
+Valikko
+------------------------------------------*/
+
+.Navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--darkgray);
+    z-index: 9999;
+    background-color: var(--tausta);
+}
+
+.Navbar a {
+    display: inline-block;
+    color: var(--gray);
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+/* Linkki muuttuu violetiksi, kun hiiri on päällä */
+.Navbar a:hover {
+    color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.Navbar a:active {
+    color: var(--h1);
+    transform: translateY(2px);
+}
+
+/* Nimi on valkoinen */
+.NavbarNimi a {
+    color: var(--text);
+}
+
+.NavbarNimi a:hover {
+    color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.NavbarNimi a:active {
+    color: var(--h1);
+    transform: translateY(2px);
+}
+
+.NavbarSisalto {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+}
+
+/* Burger-painike (näkyy vain kapeilla näytöillä) */
+.NavbarBurger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px;
+    margin-right: -10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.NavbarBurger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--text);
+    transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.NavbarBurger:hover {
+    transform: translateY(-2px);
+}
+
+.NavbarBurger:active {
+    transform: translateY(2px);
+}
+
+.NavbarBurger:hover span,
+.NavbarBurger:active span {
+    background-color: var(--h1);
+}
+
+.NavbarBurger:focus-visible {
+    outline: 2px solid var(--h1);
+    outline-offset: 3px;
+}
+
+/*------------------------------------------
+Yläosa
+------------------------------------------*/
+
+header {
+    border-bottom: 1px solid var(--darkgray);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 100px;
+    padding-top: 100px;
+}
+
+.HeaderNimi {
+    margin: 40px 0;
+    color: var(--text);
+    font-size: var(--otsikko);
+    font-family: var(--mainfont);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.HeaderNimiKeskitys {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.TietoaTeksti {
+    margin: 0 auto;
+    color: var(--gray);
+    font-family: var(--mainfont);
+    text-align: left;
+    line-height: 1.7;
+}
+
+.tekstin-korostus {
+    background-color: var(--h1);
+    color: var(--tausta);
+    border-radius: 30px;
+    corner-shape: squircle;
+    /* joku tiktokista opittu asia, tekee border-radiuksesta paremman */
+}
+
+
+.Napit-sivustolle {
+    padding: 12px 18px;
+    background-color: var(--h1);
+    border: 1px solid var(--h1);
+    transition: 0.2s ease;
+    position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
+}
+
+.Napit-sivustolle:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.Napit-sivustolle:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
+}
+
+.Napit-sivustolle a {
+    color: black;
+    text-decoration: none;
+}
+
+.Napit-sivustolle-keskitys {
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.Napit-sivustolle-keskitys a {
+    color: black;
+    text-decoration: none;
+}
+/*------------------------------------------
+Projektit
+------------------------------------------*/
+
+.projektit p {
+    flex: 1;
+    margin: 0;
+    color: var(--text);
+    font-family: var(--mainfont);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+h1,
+.osio-otsikko {
+    margin: 0 0 30px 0;
+    font-size: var(--valiostikko);
+    font-family: var(--mainfont);
+    color: var(--h1);
+}
+
+article {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    border-bottom: 1px solid var(--darkgray);
+}
+
+h2,
+.Projekti-teksti h3 {
+    margin: 20px 0;
+    font-size: var(--valiotsikko2);
+    font-family: var(--mainfont);
+    color: var(--h2);
+}
+
+
+footer {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    border-top: 1px solid var(--darkgray);
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-copyright {
+    color: var(--gray);
+    margin: 0;
+}
+
+footer a {
+    color: var(--gray);
+    text-decoration: none;
+    font-family: var(--mainfont);
+    transition: 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--h1);
+    transform: translateY(-2px);
+}
+
+footer a:active {
+    color: var(--h1);
+    transform: translateY(2px);
+}
+
+
+.footer-github {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--gray);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.footer-github img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.footer-github:hover {
+    color: var(--h1);
+}
+
+.footer-github a {
+    color: var(--gray);
+    text-decoration: none;
+    font-family: var(--mainfont);
+    transition: 0.2s ease;
+}
+
+
+/*-------------------------------
+
+SLIDESHOW
+
+-------------------------*/
+
+/* Slideshow container */
+.slideshow-container {
+    position: relative;
+}
+
+/* Hide the images by default */
+.mySlides {
+    display: none;
+}
+
+/* Kuva skaalautuu näytön mukaan */
+.mySlides img {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    border: 1px solid var(--reunus);
+}
+
+
+.slideshow-sisalto {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+
+/* Next & previous buttons */
+.prev,
+.next {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    flex-shrink: 0;
+    color: var(--valkoinen);
+    font-size: 2.5em;
+    background-color: var(--nuoli);
+    border: 1px solid var(--reunus);
+    transition: 0.3s ease-out;
+    user-select: none;
+    padding: 0;
+    font-family: inherit;
+}
+
+.prev:hover,
+.next:hover {
+    color: var(--h1);
+    background-color: var(--nuoli-hover);
+}
+
+.prev:active,
+.next:active {
+    color: var(--h1);
+    background-color: var(--nuoli-hover);
+}
+
+.nuoli-animaatio {
+    display: inline-block;
+    transition: 0.2s ease;
+}
+
+.prev:hover .nuoli-animaatio,
+.next:hover .nuoli-animaatio {
+    transform: translateY(-2px);
+}
+
+.prev:active .nuoli-animaatio,
+.next:active .nuoli-animaatio {
+    transform: translateY(2px);
+}
+
+.seuraavanappi {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+
+.Projekti-teksti h3 {
+    color: var(--h2);
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+    color: var(--h1);
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+
+/* Fading animation */
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {
+        opacity: .8
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+
+.projekti-sisalto {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 100px;
+    width: 100%;
+}
+
+.projekti-sisalto>p {
+    flex: 1;
+    margin: 0;
+    color: var(--text);
+    font-family: var(--mainfont);
+    line-height: 1.7;
+}
+
+.Teknologia {
+    border-bottom: 1px solid var(--darkgray);
+    border-top: 1px solid var(--darkgray);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 30px 20px;
+    width: 350px;
+    flex-shrink: 0;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.Teknologia p {
+    margin: 0;
+    padding: 10px 18px;
+    color: var(--text);
+    font-family: var(--mainfont);
+}
+
+.Teknologia img,
+.linkkiSivustolle img {
+    width: 32px;
+    height: 32px;
+    border: none;
+}
+
+/* Yksittäinen teknologia */
+.TeknolgiaKuvaTeksti {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.TeknolgiaKuvaTeksti img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border: none;
+}
+
+.TeknolgiaKuvaTeksti p {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 0.9em;
+}
+
+.linkkiSivustolleKeskitys {
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.linkkiSivustolle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--reunus);
+    padding: 5px 12px 5px 5px;
+    transition: 0.2s ease;
+    position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
+}
+
+.linkkiSivustolle:hover {
+    border-color: var(--h1);
+    background-color: var(--violetti-tausta);
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.linkkiSivustolle:active {
+    border-color: var(--h1);
+    background-color: var(--violetti-tausta);
+    transform: translateY(2px);
+}
+
+.linkkiSivustolle:hover a,
+.linkkiSivustolle:active a {
+    color: var(--h1);
+}
+
+/* Linkistä tulee koko napin kokoinen klikattava alue (molemmille napeille) */
+.linkkiSivustolle a::after,
+.linkkiSivustolleSivusto a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.linkkiSivustolle a {
+    color: var(--valkoinen);
+    text-decoration: none;
+}
+
+.linkkiSivustolleSivusto {
+    padding: 12px 18px;
+    background-color: var(--h1);
+    border: 1px solid var(--h1);
+    transition: 0.2s ease;
+    position: relative;
+    border-radius: 30px;
+    corner-shape: squircle;
+}
+
+.linkkiSivustolleSivusto:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.linkkiSivustolleSivusto:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
+}
+
+.linkkiSivustolleSivusto a {
+    color: var(--painike-teksti);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.työnalla{
+    color: white;
+}
+
+
+/*-----------------------------------------
+
+OSAAMINEN
+
+-----------------------------------------*/
+
+.osaaminen {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Koko osaamisosion ruudukko */
+.osaaminen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    column-gap: 5%;
+    row-gap: 70px;
+
+    margin-top: 25px;
+}
+
+/* Yksittäinen osaamisryhmä */
+.osaaminen-ryhma {
+    border-top: 1px solid var(--darkgray);
+    padding-top: 22px;
+}
+
+/* Ryhmän otsikko */
+.osaaminen-ryhma h3 {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1.1em;
+    font-weight: 700;
+
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* Teknologiakorttien asettelu */
+.osaaminen-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Yksittäinen kortti */
+.osaaminen-kortti {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 1px solid var(--darkgray);
+    border-radius: 30px;
+    corner-shape: squircle;
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 0.95em;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+/* Teknologian logo */
+.osaaminen-kortti img {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    border: none;
+}
+
+/* Hover-efekti */
+.osaaminen-kortti:hover {
+    border-color: var(--h1);
+    transform: translateY(-3px);
+    background-color: var(--violetti-tausta);
+}
+
+
+/*-----------------------------
+
+KOULUTUS
+
+-----------------------------*/
+
+.Koulutu-tiedot-keskitys {
+    display: flex;
+    gap: 100px;
+}
+
+.koulutus-tiedot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.koulutus-tiedot h3 {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1.1em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.koulutus-tiedot p {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1em;
+    margin: 0;
+}
+
+.koulutus-tiedot .koulutus-tila {
+    color: var(--h1);
+    font-size: 0.67em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.koulutus-tiedot .Painopisteet {
+    color: var(--gray);
+    font-size: 0.85em;
+    font-weight: 400;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+
+/*-----------------------------------------
+
+YHTEYDENOTTO
+
+-----------------------------------------*/
+
+.Yhteydenotto-form {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    border-bottom: none;
+}
+
+.yhteydenotto-otsikko .osio-otsikko {
+    font-size: 4em;
+    line-height: 1.1;
+}
+
+.yhteydenotto-otsikko p {
+    color: var(--gray);
+    font-size: 1em;
+    margin-top: 0;
+    margin-bottom: 35px;
+}
+
+
+.yhteydenotto-sisalto {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12%;
+    align-items: start;
+}
+
+
+.yhteydenotto-lomake form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-kentta {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.form-kentta label {
+    color: var(--h1);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+
+.form-kentta input,
+.form-kentta textarea {
+    width: 100%;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--darkgray);
+    border-radius: 0;
+
+    padding: 10px 0;
+    color: var(--text);
+
+    font-family: var(--mainfont);
+    font-size: 1em;
+
+    outline: none;
+    transition: 0.2s ease;
+}
+
+
+.form-kentta textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+
+.form-kentta input:focus,
+.form-kentta textarea:focus {
+    border-bottom: 1px solid var(--h1);
+}
+
+
+/* Honeypot-kenttä pois näkyvistä (botit täyttävät sen) */
+.form-ansa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.laheta-painike {
+    align-self: flex-start;
+
+    padding: 15px 30px;
+
+    background-color: var(--h1);
+    color: var(--painike-teksti);
+
+    border: none;
+    border-radius: 0;
+
+    font-family: var(--mainfont);
+    font-weight: 700;
+    font-size: 0.9em;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+    border-radius: 30px;
+    corner-shape: squircle;
+}
+
+.laheta-painike:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.laheta-painike:active {
+    filter: brightness(1.1);
+    transform: translateY(2px);
+}
+
+.form-kentta .virhe {
+    margin-top: 5px;
+    color: var(--virhe);
+    font-size: 0.85em;
+}
+
+.onnistui {
+    color: rgb(0, 204, 0);
+    margin: 0;
+}
+
+
+.yhteystiedot {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    transform: translateY(62px);
+}
+
+
+.yhteystieto {
+    border-top: 1px solid var(--darkgray);
+    padding: 13px 0 18px;
+}
+
+.yhteystieto:last-child {
+    border-bottom: 1px solid var(--darkgray);
+}
+
+
+.yhteystieto h3 {
+    color: var(--h1);
+    font-family: var(--mainfont);
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+
+    margin: 0 0 8px;
+}
+
+.yhteystieto p,
+.yhteystieto a {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1em;
+
+    margin: 0;
+}
+
+.yhteystieto a {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: 0.2s ease;
+}
+
+.yhteystieto a:hover {
+    color: var(--h1);
+    transform: translateY(-2px);
+}
+
+.yhteystieto a:active {
+    color: var(--h1);
+    transform: translateY(2px);
+}
+
+
+/*-----------------------------------------
+
+RESPONSIIVISUUS
+(Sivu mukautuu pienemmille näytöille)
+
+-----------------------------------------*/
+
+/* Tabletti */
+@media (max-width: 1000px) {
+
+    .projekti-sisalto {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .Teknologia {
+        width: 100%;
+    }
+
+    .teknologiat-linkki {
+        width: 100%;
+    }
+
+    .yhteydenotto-sisalto {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .yhteystiedot {
+        transform: none;
+    }
+
+    .Koulutu-tiedot-keskitys {
+        gap: 60px;
+    }
+}
+
+/* Burger-valikko */
+@media (max-width: 800px) {
+
+    html {
+        scroll-padding-top: 90px;
+    }
+
+    .Navbar {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .NavbarBurger {
+        display: flex;
+    }
+
+    /* Valikko aukeaa navbarin alle */
+    .NavbarSisalto {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 0;
+        background-color: var(--tausta);
+        border-bottom: 1px solid var(--darkgray);
+
+        /* Piilossa, kunnes .open-luokka lisätään */
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+
+    .NavbarSisalto.open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .NavbarSisalto a {
+        padding: 18px 0;
+        border-top: 1px solid var(--darkgray);
+        font-size: 1em;
+    }
+
+    /* Burger muuttuu rastiksi */
+    .NavbarBurger[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .NavbarBurger[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .NavbarBurger[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+
+/* Puhelin */
+@media (max-width: 700px) {
+
+    :root {
+        --otsikko: 3.2em;
+        --valiostikko: 2.2em;
+        --valiotsikko2: 1.6em;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .HeaderNimiKeskitys {
+        grid-template-columns: 1fr;
+    }
+
+    .HeaderNimi {
+        margin: 10px 0 30px;
+    }
+
+    article {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .prev,
+    .next {
+        width: 40px;
+        font-size: 1.5em;
+    }
+
+    .osaaminen-grid {
+        grid-template-columns: 1fr;
+        row-gap: 45px;
+    }
+
+    .Koulutu-tiedot-keskitys {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .yhteydenotto-otsikko .osio-otsikko {
+        font-size: 2.5em;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+
+
+@keyframes vasen-nappi {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateX(-10px); }
+}
+
+.nuoli-animaatio-vasen {
+  animation-name: vasen-nappi;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+
+@keyframes oikea-nappi {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateX(10px); }
+}
+
+.nuoli-animaatio-oikea {
+  animation-name: oikea-nappi;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-fill-mode: both;
 }
