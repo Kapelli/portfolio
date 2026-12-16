@@ -461,7 +461,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="img/python" alt="Python">
+                                <img src="img/python.webp" alt="Python">
                                 <span>Python</span>
                             </div>
 
@@ -476,7 +476,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="img/Figma.webp" alt="Figma">
+                                <img src="img/figma.webp" alt="Figma">
                                 <span>Figma</span>
                             </div>
 
