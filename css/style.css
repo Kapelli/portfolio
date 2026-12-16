@@ -197,7 +197,7 @@ SLIDESHOW
 }
 
 .mySlides img {
-    border: 1px solid var(--h1);
+    border: 1px solid gray;
     width: 1000px;
     height: 600px;
 
@@ -547,69 +547,154 @@ KOULUTUS
 
 /*-----------------------------------------
 
-FORM
+YHTEYDENOTTO
 
 -----------------------------------------*/
 
-form {
+.Yhteydenotto-form {
+    padding-top: 30px;
+    padding-bottom: 60px;
+}
+
+.yhteydenotto-otsikko h1 {
+    font-size: 4em;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.yhteydenotto-otsikko p {
+    color: var(--gray);
+    font-size: 1em;
+    margin-top: 12px;
+    margin-bottom: 35px;
+}
+
+
+.yhteydenotto-sisalto {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12%;
+    align-items: start;
+}
+
+
+.yhteydenotto-lomake form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-kentta {
     display: flex;
     flex-direction: column;
 }
 
 
+.form-kentta label {
+    color: var(--h1);
+    font-size: 0.75em;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
 
 
+.form-kentta input,
+.form-kentta textarea {
+    width: 100%;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--darkgray);
+    border-radius: 0;
+
+    padding: 10px 0;
+    color: var(--text);
+
+    font-family: var(--mainfont);
+    font-size: 1em;
+
+    outline: none;
+}
 
 
-.virhe {
-    display: block;
-    color: #ff5555;
-    font-size: 14px;
+.form-kentta textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+
+.form-kentta input:focus,
+.form-kentta textarea:focus {
+    border-bottom: 1px solid var(--h1);
+}
+
+
+.laheta-painike {
+    align-self: flex-start;
+
+    padding: 15px 20px;
+
+    background-color: var(--h1);
+    color: #222325;
+
+    border: none;
+    border-radius: 0;
+
+    font-family: var(--mainfont);
+    font-weight: 700;
+    font-size: 0.9em;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.laheta-painike:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.form-kentta .virhe {
     margin-top: 5px;
 }
 
-.onnistui {
-    color: #4caf50;
-    font-weight: bold;
-    margin-top: 15px;
+
+.yhteystiedot {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+transform: translateY(62px);
 }
 
-.Ota-yhteytta {
-    margin-bottom: 0px;
+
+.yhteystieto {
+    border-top: 1px solid var(--darkgray);
+    padding: 13px 0 18px;
 }
 
-.Laheta-viesti {
-    color: white;
+.yhteystieto:last-child {
     border-bottom: 1px solid var(--darkgray);
 }
 
-.yhteyden-otto-keskitys {
-    display: flex;
-    flex-direction: row;
+
+.yhteystieto h3 {
+    color: var(--h1);
+    font-family: var(--mainfont);
+    font-size: 0.75em;
+    font-weight: 600;
+
+    margin: 0 0 8px;
 }
 
+.yhteystieto p,
+.yhteystieto a {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1em;
 
-/*
-ANIMAATIOT JOS JAKSAN TEHDÄ
-*/
-
-@keyframes PulseAnimation {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.15);
-    }
+    margin: 0;
 }
 
-.nuoli-animaatio {
-    animation-name: PulseAnimation;
-    animation-duration: 2s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    animation-fill-mode: both;
+.yhteystieto a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

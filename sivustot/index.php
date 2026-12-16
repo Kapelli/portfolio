@@ -149,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <span class="nuoli-animaatio">&#10094;</span>
                                     </a>
 
-                                    <img src="../img/testikuva.png">
+                                    <img src="../img/pimeaverkko.png">
                                     <!-- Next and previous buttons -->
 
                                     <a class="next" onclick="plusSlides(1)">
@@ -400,17 +400,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <div class="osaaminen-lista">
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/figma.png" alt="Figma">
+                                    <img src="../img/Figma-logo.svg.webp" alt="Figma">
                                     <span>Figma</span>
                                 </div>
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/photoshop.png" alt="Adobe Photoshop">
+                                    <img src="../img/Adobe_Photoshop_CC_icon.svg.webp" alt="Adobe Photoshop">
                                     <span>Adobe Photoshop</span>
                                 </div>
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/canva.png" alt="Canva">
+                                    <img src="../img/canva-icon-logo-symbol-free-png.webp" alt="Canva">
                                     <span>Canva</span>
                                 </div>
 
@@ -450,18 +450,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <div class="osaaminen-lista">
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/word.png" alt="word">
+                                    <img src="../img/Microsoft_Office_Word_(2025–present).svg.webp" alt="word">
                                     <span>Word</span>
                                 </div>
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/Excel.png" alt="excel">
+                                    <img src="../img/Microsoft_Office_Excel_(2025–present).svg.webp" alt="excel">
                                     <span>Excel</span>
                                 </div>
 
                                 <div class="osaaminen-kortti">
-                                    <img src="../img/Powerpoint.png" alt="Powerpoint">
+                                    <img src="../img/Microsoft_Office_PowerPoint_(2025–present).svg.webp"
+                                        alt="Powerpoint">
                                     <span>Powerpoint</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/Microsoft_Office_Visio_(2019).svg.webp" alt="Visio">
+                                    <span>Visio</span>
                                 </div>
 
                             </div>
@@ -501,54 +507,59 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
                 <article class="Yhteydenotto-form">
-                    <h1 class="Ota-yhteytta">Ota yhteyttä</h1>
-                    <p class="Laheta-viesti">Lähetä viesti</p>
 
-                    <div class="yhteyden-otto-keskitys">
+                    <div class="yhteydenotto-otsikko">
+                        <h1 class="Ota-yhteytta">Ota yhteyttä.</h1>
+                        <p>Ota yhteyttä sähköpostitse tai puhelimitse.</p>
+                    </div>
 
+                    <div class="yhteydenotto-sisalto">
+
+                        <!-- Yhteydenottolomake -->
                         <div class="yhteydenotto-lomake">
 
-                            <!-- Yhteydenottolomake -->
                             <form action="" method="POST">
 
                                 <!-- Nimi -->
-                                <span class="Form-nimi">
-                                    <label for="nimi">Nimi:</label>
+                                <div class="form-kentta">
+                                    <label for="nimi">NIMI</label>
 
-                                    <input type="text" id="nimi" name="nimi"
-                                        value="<?php echo htmlspecialchars($nimi ?? ''); ?>">
+                                    <input type="text" id="nimi" name="nimi" maxlength="100"
+                                        value="<?php echo htmlspecialchars($nimi ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                        required>
 
                                     <span class="virhe">
                                         <?php echo $nimiErr ?? ''; ?>
                                     </span>
-                                </span>
+                                </div>
 
                                 <!-- Sähköposti -->
-                                <span class="Form-sposti">
-                                    <label for="email">Sähköposti:</label>
+                                <div class="form-kentta">
+                                    <label for="email">SÄHKÖPOSTI</label>
 
                                     <input type="email" id="email" name="email"
-                                        value="<?php echo htmlspecialchars($email ?? ''); ?>">
+                                        value="<?php echo htmlspecialchars($email ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                                        required>
 
                                     <span class="virhe">
                                         <?php echo $emailErr ?? ''; ?>
                                     </span>
-                                </span>
+                                </div>
 
                                 <!-- Viesti -->
-                                <span class="form-viesti">
-                                    <label for="viesti">Viesti:</label>
+                                <div class="form-kentta">
+                                    <label for="viesti">VIESTI</label>
 
-                                    <textarea id="viesti" name="viesti" rows="10"
-                                        cols="30"><?php echo htmlspecialchars($viesti ?? ''); ?></textarea>
+                                    <textarea id="viesti" name="viesti" rows="5" maxlength="5000"
+                                        required><?php echo htmlspecialchars($viesti ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
 
                                     <span class="virhe">
                                         <?php echo $viestiErr ?? ''; ?>
                                     </span>
-                                </span>
+                                </div>
 
                                 <!-- Lähetyspainike -->
-                                <input type="submit" value="Lähetä viesti">
+                                <input class="laheta-painike" type="submit" value="Lähetä viesti">
 
                                 <!-- Onnistumisilmoitus -->
                                 <?php if (!empty($onnistui)): ?>
@@ -556,21 +567,42 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <?php echo $onnistui; ?>
                                     </p>
                                 <?php endif; ?>
+
                             </form>
 
                         </div>
 
 
-
+                        <!-- Yhteystiedot -->
                         <div class="yhteystiedot">
-                            testi
+
+                            <div class="yhteystieto">
+                                <h3>SÄHKÖPOSTI</h3>
+                                <a href="mailto:kaapok08@gmail.com">
+                                    kaapok08@gmail.com
+                                </a>
+                            </div>
+
+                            <div class="yhteystieto">
+                                <h3>PUHELINNUMERO</h3>
+                                <a href="tel:+358401234567">
+                                    +358 45 6094448
+                                </a>
+                            </div>
+
+                            <div class="yhteystieto">
+                                <h3>SIJAINTI</h3>
+                                <p>Savonlinna, Suomi</p>
+                            </div>
+
+                            <div class="yhteystieto">
+                                <h3>KIELET</h3>
+                                <p>Suomi · englanti</p>
+                            </div>
+
                         </div>
 
-
                     </div>
-
-
-
 
                 </article>
             </section>
