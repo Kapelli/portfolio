@@ -4,7 +4,7 @@
 session_start();
 
 // Yhdistetään tietokantaan
-include '../database/db.php';
+include __DIR__ . '/database/db.php';
 
 // Alustetaan virheilmoitukset ja onnistumisviesti
 $nimiErr = "";
@@ -118,10 +118,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaapo Kivijärvi | Portfolio</title>
-    <meta name="description"
-        content="Kaapo Kivijärven portfolio: verkkosivuprojekteja, osaaminen ja koulutus. Tieto- ja viestintätekniikan opiskelija Savonlinnasta.">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="icon" type="image/png" href="../img/favicon.png">
+    <meta name="description" content="Kaapo Kivijärven portfolio: verkkosivuprojekteja, osaaminen ja koulutus. Tieto- ja viestintätekniikan opiskelija Savonlinnasta.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -145,7 +144,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <body>
     <main>
-        <?php include __DIR__ . '/../components/navbar.php'; ?>
+        <?php include __DIR__ . '/components/navbar.php'; ?>
 
         <header id="top">
             <div class="HeaderNimiKeskitys">
@@ -160,8 +159,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="HeaderTeksti">
                 <p class="TietoaTeksti">
                     Hei! Olen Kaapo Kivijärvi. Olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta.
-                    Toteutan verkkosivuja sekä frontend- että backend-puolella. Frontend-kehityksessä käytän HTML-, CSS-
-                    ja
+                    Toteutan verkkosivuja sekä frontend- että backend-puolella. Frontend-kehityksessä käytän HTML-, CSS- ja
                     JavaScript-teknologioita, kun taas backend-puolella hyödynnän PHP:tä ja MySQL-tietokantoja. Olen
                     myös
                     perehtynyt toteuttamaan pieniä projekteja käyttäen Python-koodikieltä.
@@ -201,16 +199,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
+                                <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
-                                <img src="../img/pimeaverkko.png" alt="Pimeäverkko">
+                                <img src="img/pimeaverkko.png" alt="Pimeäverkko">
                                 <!-- Next and previous buttons -->
 
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
+                                <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
@@ -238,21 +234,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/html.png" alt="">
+                                            <img src="img/html.png" alt="">
                                             <p>HTML</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/css.png" alt="">
+                                            <img src="img/css.png" alt="">
                                             <p>CSS</p>
                                         </span><span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/js.png" alt="">
+                                            <img src="img/js.png" alt="">
                                             <p>JavaScript</p>
                                         </span><span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/programing.png" alt="">
+                                            <img src="img/programing.png" alt="">
                                             <p>PHP</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/mysql.png" alt="">
+                                            <img src="img/mysql.png" alt="">
                                             <p>MySQL</p>
                                         </span>
                                     </div>
@@ -261,7 +257,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
                                         </span>
                                         <span class="linkkiSivustolle">
-                                            <img src="../img/github.png" alt="">
+                                            <img src="img/github.png" alt="">
                                             <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
                                         </span>
                                     </span>
@@ -281,16 +277,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
+                                <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
-                                <img src="../img/sahlyn.png" alt="Salibandyn tulospalvelu">
+                                <img src="img/sahlyn.png" alt="Salibandyn tulospalvelu">
                                 <!-- Next and previous buttons -->
 
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
+                                <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
@@ -322,21 +316,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/html.png" alt="">
+                                            <img src="img/html.png" alt="">
                                             <p>HTML</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/css.png" alt="">
+                                            <img src="img/css.png" alt="">
                                             <p>CSS</p>
                                         </span><span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/js.png" alt="">
+                                            <img src="img/js.png" alt="">
                                             <p>JavaScript</p>
                                         </span><span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/programing.png" alt="">
+                                            <img src="img/programing.png" alt="">
                                             <p>PHP</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/mysql.png" alt="">
+                                            <img src="img/mysql.png" alt="">
                                             <p>MySQL</p>
                                         </span>
                                     </div>
@@ -345,7 +339,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
                                         </span>
                                         <span class="linkkiSivustolle">
-                                            <img src="../img/github.png" alt="">
+                                            <img src="img/github.png" alt="">
                                             <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
                                         </span>
                                     </span> -->
@@ -369,16 +363,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
+                                <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
-                                <img src="../img/tasohyppelypeli.png" alt="Tasohyppelypeli">
+                                <img src="img/tasohyppelypeli.png" alt="Tasohyppelypeli">
                                 <!-- Next and previous buttons -->
 
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
+                                <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
@@ -405,11 +397,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/icon_color.png" alt="godot">
+                                            <img src="img/icon_color.png" alt="godot">
                                             <p>Godot</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/gdscript.webp" alt="GDScript">
+                                            <img src="img/gdscript.webp" alt="GDScript">
                                             <p>GDScript</p>
                                         </span>
                                     </div>
@@ -439,37 +431,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/html.png" alt="HTML">
+                                <img src="img/html.png" alt="HTML">
                                 <span>HTML</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/css.png" alt="CSS">
+                                <img src="img/css.png" alt="CSS">
                                 <span>CSS</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/js.png" alt="JavaScript">
+                                <img src="img/js.png" alt="JavaScript">
                                 <span>JavaScript</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/programing.png" alt="PHP">
+                                <img src="img/programing.png" alt="PHP">
                                 <span>PHP</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/mysql.png" alt="MySQL">
+                                <img src="img/mysql.png" alt="MySQL">
                                 <span>MySQL</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/icon_color.png" alt="Godot">
+                                <img src="img/icon_color.png" alt="Godot">
                                 <span>Godot</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/python" alt="Python">
+                                <img src="img/python" alt="Python">
                                 <span>Python</span>
                             </div>
 
@@ -484,17 +476,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Figma.webp" alt="Figma">
+                                <img src="img/Figma.webp" alt="Figma">
                                 <span>Figma</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/ps.webp" alt="Adobe Photoshop">
+                                <img src="img/ps.webp" alt="Adobe Photoshop">
                                 <span>Adobe Photoshop</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/canva.webp" alt="Canva">
+                                <img src="img/canva.webp" alt="Canva">
                                 <span>Canva</span>
                             </div>
 
@@ -509,17 +501,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/github.png" alt="GitHub">
+                                <img src="img/github.png" alt="GitHub">
                                 <span>GitHub</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Git.png" alt="Git">
+                                <img src="img/Git.png" alt="Git">
                                 <span>Git</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/vsc.png" alt="VisualStudioCode">
+                                <img src="img/vsc.png" alt="VisualStudioCode">
                                 <span>Visual Studio Code</span>
                             </div>
 
@@ -534,32 +526,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/word.webp" alt="word">
+                                <img src="img/word.webp" alt="word">
                                 <span>Word</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/excel.webp" alt="excel">
+                                <img src="img/excel.webp" alt="excel">
                                 <span>Excel</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/powerpoint.webp" alt="Powerpoint">
+                                <img src="img/powerpoint.webp" alt="Powerpoint">
                                 <span>Powerpoint</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/visio.webp" alt="Visio">
+                                <img src="img/visio.webp" alt="Visio">
                                 <span>Visio</span>
                             </div>
+
                         </div>
                     </div>
+
                 </div>
             </article>
 
             <article id="koulutus">
                 <h2 class="osio-otsikko">Koulutus</h2>
+
                 <div class="Koulutu-tiedot-keskitys">
+
                     <div class="koulutus-tiedot">
                         <p class="koulutus-tila">KÄYNNISSÄ</p>
                         <h3>Samiedu</h3>
@@ -578,6 +574,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <p class="Painopisteet">Kemia, fysiikka, englanti, lyhyt matikka ja äidinkieli.
                         </p>
                     </div>
+
                 </div>
             </article>
 
@@ -649,8 +646,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     <?php echo htmlspecialchars($onnistui, ENT_QUOTES, 'UTF-8'); ?>
                                 </p>
                             <?php endif; ?>
+
                         </form>
+
                     </div>
+
 
                     <!-- Yhteystiedot -->
                     <div class="yhteystiedot" id="yhteystiedot">
@@ -671,8 +671,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <h3>KIELET</h3>
                             <p>Suomi · englanti</p>
                         </div>
+
                     </div>
+
                 </div>
+
             </article>
         </section>
 
@@ -683,9 +686,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <p class="footer-copyright">
                     © 2026 Kaapo Kivijärvi. Kaikki oikeudet pidätetään.
                 </p>
+
                 <div>
                     <a href="https://github.com/Kapelli" target="_blank" rel="noopener" class="footer-github">
-                        <img src="../img/github.png" alt="GitHub">
+                        <img src="img/github.png" alt="GitHub">
                         <span>GitHub</span>
                     </a>
                 </div>
@@ -693,7 +697,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </footer>
     </main>
 
-    <script src="../js/script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>
