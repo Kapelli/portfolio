@@ -140,7 +140,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <!-- Full-width images with number and caption text -->
                         <div class="mySlides fade">
                             <div class="numbertext">
-                                01 / 03
+                                1 / 3
                             </div>
                             <div class="slideshow-sisalto">
 
@@ -158,7 +158,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 </div>
                             </div>
                             <div class="numbertext">
-                                01 / Projekti
+                                1 / Projekti
                             </div>
                             <div class="Projekti-teksti">
                                 <h2>Pimeäverkko</h2>
@@ -211,71 +211,111 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
                         </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                         <!-- Slideshow container -->
                         <div class="slideshow-container">
 
                             <!-- Full-width images with number and caption text -->
                             <div class="mySlides fade">
                                 <div class="numbertext">
-                                    02 / 03
+                                    2 / 3
                                 </div>
                                 <div class="slideshow-sisalto">
 
                                     <div class="seuraavanappi">
-                                        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                                        <img src="../img/testikuva.png">
-                                        <!-- Next and previous buttons -->
-                                        <a class="next" onclick="plusSlides(1)">&#10095;</a>
-                                    </div>
+                                        <a class="prev" onclick="plusSlides(-1)">
+                                            <span class="nuoli-animaatio">&#10094;</span>
+                                        </a>
 
-                                    <div style="text-align:center">
-                                        <span class="dot" onclick="currentSlide(1)"></span>
-                                        <span class="dot" onclick="currentSlide(2)"></span>
-                                        <span class="dot" onclick="currentSlide(3)"></span>
+                                        <img src="../img/pimeaverkko.png">
+                                        <!-- Next and previous buttons -->
+
+                                        <a class="next" onclick="plusSlides(1)">
+                                            <span class="nuoli-animaatio">&#10095;</span>
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="numbertext">
-                                    02 / Projekti
+                                    2 / Projekti
                                 </div>
                                 <div class="Projekti-teksti">
-                                    <h2>Sählyn tulospalvelu</h2>
+                                    <h2>Salibandyn tulospalvelu</h2>
                                     <div class="projekti-sisalto">
-                                        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex
-                                            sapien
-                                            vitae
-                                            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis.
-                                            Tempus
-                                            leo
-                                            eu
-                                            aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus
-                                            bibendum
-                                            egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                            hendrerit
-                                            semper
-                                            vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                            inceptos
-                                            himenaeos.
+                                        <p>
+                                            salibandyn tulospalvelu on sivuston jonka avulla ylläpidetään ja
+                                            tilastoidaan pelejä.
+                                            <br><br>
 
-                                            Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex
-                                            sapien
-                                            vitae
-                                            pellentesque sem placerat. In id cursus mi pretium tellus duis convallis.
-                                            Tempus
-                                            leo
-                                            eu
-                                            aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus
-                                            bibendum
-                                            egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                            hendrerit
-                                            semper
-                                            vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                            inceptos
-                                            himenaeos
+                                            Projekti on toteutettu käyttäen HTML-, CSS- ja JavaScript-tekniikoita
+                                            käyttöliittymän rakentamiseen sekä PHP:tä ja MySQL-tietokantaa
+                                            palvelinpuolen toiminnallisuuksiin ja tietojen tallentamiseen.
                                         </p>
-                                        <!-- TODO LISÄTÄ KEHITYSESSÄ KÄYTETYT TEKNOLOGIA -->
+                                        <div class="teknologiat-linkki">
+                                            <div class="Teknologia">
+                                                <span class="TeknolgiaKuvaTeksti">
+                                                    <img src="../img/html.png" alt="">
+                                                    <p>HTML</p>
+                                                </span>
+                                                <span class="TeknolgiaKuvaTeksti">
+                                                    <img src="../img/css.png" alt="">
+                                                    <p>CSS</p>
+                                                </span><span class="TeknolgiaKuvaTeksti">
+                                                    <img src="../img/js.png" alt="">
+                                                    <p>JavaScript</p>
+                                                </span><span class="TeknolgiaKuvaTeksti">
+                                                    <img src="../img/programing.png" alt="">
+                                                    <p>PHP</p>
+                                                </span>
+                                                </span><span class="TeknolgiaKuvaTeksti">
+                                                    <img src="../img/logo-mysql-170x115.png" alt="">
+                                                    <p>MySQL</p>
+                                                </span>
+                                            </div>
+                                            <span class="linkkiSivustolleKeskitys">
+                                                <span class="linkkiSivustolleSivusto">
+                                                    <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
+                                                </span>
+                                                <span class="linkkiSivustolle">
+                                                    <img src="../img/github.png" alt="">
+                                                    <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
+                                                </span>
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
                             <!-- Slideshow container -->
                             <div class="slideshow-container">
@@ -283,72 +323,68 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <!-- Full-width images with number and caption text -->
                                 <div class="mySlides fade">
                                     <div class="numbertext">
-                                        03 / 03
+                                        3 / 3
                                     </div>
                                     <div class="slideshow-sisalto">
 
                                         <div class="seuraavanappi">
-                                            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-                                            <img src="../img/testikuva.png">
-                                            <!-- Next and previous buttons -->
-                                            <a class="next" onclick="plusSlides(1)">&#10095;</a>
-                                        </div>
+                                            <a class="prev" onclick="plusSlides(-1)">
+                                                <span class="nuoli-animaatio">&#10094;</span>
+                                            </a>
 
-                                        <div style="text-align:center">
-                                            <span class="dot" onclick="currentSlide(1)"></span>
-                                            <span class="dot" onclick="currentSlide(2)"></span>
-                                            <span class="dot" onclick="currentSlide(3)"></span>
+                                            <img src="../img/Screenshot 2026-12-16 191534.png">
+                                            <!-- Next and previous buttons -->
+
+                                            <a class="next" onclick="plusSlides(1)">
+                                                <span class="nuoli-animaatio">&#10095;</span>
+                                            </a>
                                         </div>
                                     </div>
                                     <div class="numbertext">
-                                        03 / Projekti
+                                        3 / Projekti
                                     </div>
                                     <div class="Projekti-teksti">
-                                        <h2>LOREM IPSUM</h2>
+                                        <h2>Tasohyppely peli</h2>
                                         <div class="projekti-sisalto">
-                                            <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-                                                ex
-                                                sapien
-                                                vitae
-                                                pellentesque sem placerat. In id cursus mi pretium tellus duis
-                                                convallis.
-                                                Tempus
-                                                leo
-                                                eu
-                                                aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus
-                                                bibendum
-                                                egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                                hendrerit
-                                                semper
+                                            <p>
+                                                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
+                                                ex sapien vitae pellentesque sem placerat. In id cursus mi pretium
+                                                tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+                                                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis
+                                                massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper
                                                 vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                                inceptos
-                                                himenaeos.
+                                                inceptos himenaeos.
+                                                <br><br>
 
                                                 Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-                                                ex
-                                                sapien
-                                                vitae
-                                                pellentesque sem placerat. In id cursus mi pretium tellus duis
-                                                convallis.
-                                                Tempus
-                                                leo
-                                                eu
-                                                aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus
-                                                bibendum
-                                                egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut
-                                                hendrerit
-                                                semper
+                                                ex sapien vitae pellentesque sem placerat. In id cursus mi pretium
+                                                tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
+                                                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis
+                                                massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper
                                                 vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                                inceptos
-                                                himenaeos
+                                                inceptos himenaeos.
                                             </p>
-                                            <!-- TODO LISÄTÄ KEHITYSESSÄ KÄYTETYT TEKNOLOGIA -->
+                                            <div class="teknologiat-linkki">
+                                                <div class="Teknologia">
+                                                    <span class="TeknolgiaKuvaTeksti">
+                                                        <img src="../img/icon_color.png" alt="godot">
+                                                        <p>Godot</p>
+                                                    </span>
+                                                    <span class="TeknolgiaKuvaTeksti">
+                                                        <img src="../img/1735748872gdscript16x9a640w360h.webp" alt="GDScript">
+                                                        <p>Godot</p>
+                                                    </span>
+                                                </div>
+                                                <span class="linkkiSivustolleKeskitys">
+                                                    <span class="linkkiSivustolleSivusto">
+                                                        <a
+                                                            href="https://kakisam.itch.io/testi-hyppelypeli">Sivustolle</a>
+                                                    </span>
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
                 </article>
 
 
