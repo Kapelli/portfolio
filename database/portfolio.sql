@@ -1,7 +1,8 @@
-
 -- phpMyAdmin SQL Dump
 -- Tietokanta: portfolio
 
+-- Jos tietokanta on jo luotu hostingin hallintapaneelista, poista CREATE DATABASE- ja USE-rivit
+-- ja valitse oma tietokanta phpMyAdminissa ennen tuontia.
 CREATE DATABASE IF NOT EXISTS `portfolio`
 DEFAULT CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -20,8 +21,6 @@ SET time_zone = "+00:00";
 --
 -- Taulun `yhteydenotot` rakenne
 --
-
-DROP TABLE IF EXISTS `yhteydenotot`;
 
 CREATE TABLE IF NOT EXISTS `yhteydenotot` (
     `id` int NOT NULL AUTO_INCREMENT,

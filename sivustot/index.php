@@ -17,8 +17,19 @@ $nimi = "";
 $email = "";
 $viesti = "";
 
+// Osoite, johon palataan lomakkeen lähetyksen jälkeen
+$takaisin = strtok($_SERVER["REQUEST_URI"], "?") . "#yhteydenotto";
+
 // Tarkistetaan, onko lomake lähetetty
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    // Honeypot: ihmiset eivät näe tätä kenttää, mutta botit täyttävät sen.
+    // Botille näytetään onnistumisviesti, mutta mitään ei tallenneta.
+    if (!empty($_POST["nettisivu"])) {
+        $_SESSION["onnistui"] = "Viesti lähetetty onnistuneesti!";
+        header("Location: " . $takaisin);
+        exit;
+    }
 
     // Haetaan lomakkeen tiedot
     $nimi = trim($_POST["nimi"] ?? "");
@@ -35,6 +46,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Tarkistetaan sähköposti
     if (empty($email)) {
         $emailErr = "* Sähköposti on pakollinen";
+    } elseif (mb_strlen($email) > 255) {
+        $emailErr = "* Sähköposti on liian pitkä";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $emailErr = "* Virheellinen sähköposti";
     }
@@ -46,6 +59,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $viestiErr = "* Viesti on liian pitkä";
     }
 
+    // Estetään viestien tulviminen: yksi viesti per 30 sekuntia samalta selaimelta
+    if (
+        empty($nimiErr) && empty($emailErr) && empty($viestiErr) &&
+        isset($_SESSION["viimeksi_lahetetty"]) &&
+        time() - $_SESSION["viimeksi_lahetetty"] < 30
+    ) {
+        $viestiErr = "* Odota hetki ennen uuden viestin lähettämistä";
+    }
+
     // Jos virheitä ei ole, tallennetaan tiedot
     if (
         empty($nimiErr) &&
@@ -53,31 +75,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         empty($viestiErr)
     ) {
 
-        // Valmistellaan SQL-kysely
-        $sql = "INSERT INTO yhteydenotot (nimi, email, viesti)
-                VALUES (?, ?, ?)";
+        try {
+            // Valmistellaan SQL-kysely
+            $sql = "INSERT INTO yhteydenotot (nimi, email, viesti)
+                    VALUES (?, ?, ?)";
 
-        $stmt = $conn->prepare($sql);
+            $stmt = $conn->prepare($sql);
 
-        // Sidotaan käyttäjän tiedot kyselyyn
-        $stmt->bind_param("sss", $nimi, $email, $viesti);
+            // Sidotaan käyttäjän tiedot kyselyyn
+            $stmt->bind_param("sss", $nimi, $email, $viesti);
 
-        // Suoritetaan kysely
-        if ($stmt->execute()) {
+            // Suoritetaan kysely
+            $tallennettu = $stmt->execute();
+            $stmt->close();
+        } catch (mysqli_sql_exception $e) {
+            // Virhe kirjataan palvelimen lokiin, käyttäjälle näytetään yleinen viesti
+            error_log("Yhteydenoton tallennus epäonnistui: " . $e->getMessage());
+            $tallennettu = false;
+        }
+
+        if ($tallennettu) {
+            $_SESSION["viimeksi_lahetetty"] = time();
+
             // Tallennetaan viesti sessioon ja ohjataan sivu uudelleen GET-pyynnöksi,
             // jotta päivitys ei lähetä lomaketta uudelleen
             $_SESSION["onnistui"] = "Viesti lähetetty onnistuneesti!";
-
-            $stmt->close();
-            header("Location: " . strtok($_SERVER["REQUEST_URI"], "?") . "#yhteystiedot");
+            header("Location: " . $takaisin);
             exit;
-
         } else {
             $viestiErr = "* Viestin lähettäminen epäonnistui.";
         }
-
-        // Suljetaan kysely
-        $stmt->close();
     }
 }
 
@@ -91,14 +118,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaapo Kivijärvi | Portfolio</title>
+    <meta name="description"
+        content="Kaapo Kivijärven portfolio: verkkosivuprojekteja, osaaminen ja koulutus. Tieto- ja viestintätekniikan opiskelija Savonlinnasta.">
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="icon" type="image/x-icon" href="../img/favicon.png">
+    <link rel="icon" type="image/png" href="../img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
         rel="stylesheet">
 
+    <!-- Ilman JavaScriptiä näytetään kaikki projektit allekkain -->
+    <noscript>
+        <style>
+            .mySlides {
+                display: block;
+            }
+
+            .prev,
+            .next {
+                display: none;
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
@@ -115,32 +157,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     Kivijärvi
                 </h1>
             </div>
-            <p class="TietoaTeksti">
-                Hei! Olen Kaapo Kivijärvi. Olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta.
-                Toteutan verkkosivuja frontend- että backend-puolella. Frontend-ehitysessä äytän HTML-, CSS- ja
-                JavaScript-teknologioita, kun taas backkend-puolella hyödynnän PHP:tä ja MySQL-tietokantoja Olen
-                myös
-                perehtynyt toteuttamaan pieniä projekteja käyttäen Python -koodikieltä.
-            </p>
-            <span class="Napit-sivustolle-keskitys">
-                <span class="Napit-sivustolle">
-                    <a href="#projektit">Projektit</a>
+            <div class="HeaderTeksti">
+                <p class="TietoaTeksti">
+                    Hei! Olen Kaapo Kivijärvi. Olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta.
+                    Toteutan verkkosivuja sekä frontend- että backend-puolella. Frontend-kehityksessä käytän HTML-, CSS-
+                    ja
+                    JavaScript-teknologioita, kun taas backend-puolella hyödynnän PHP:tä ja MySQL-tietokantoja. Olen
+                    myös
+                    perehtynyt toteuttamaan pieniä projekteja käyttäen Python-koodikieltä.
+                </p>
+                <span class="Napit-sivustolle-keskitys">
+                    <span class="Napit-sivustolle">
+                        <a href="#projektit">Projektit</a>
+                    </span>
+                    <span class="Napit-sivustolle">
+                        <a href="#yhteydenotto">Ota yhteyttä</a>
+                    </span>
                 </span>
-                <span class="Napit-sivustolle">
-                    <a href="#yhteydenotto">Ota yhteyttä</a>
-                </span>
+            </div>
         </header>
         <section>
             <article id="projektit">
                 <span class="projektit">
-                    <h1>
-                        Projektit
-                    </h1>
+                    <h2 class="osio-otsikko">Projektit</h2>
                     <p>
                         Alla näet minun luomia projekteja.
                     </p>
 
                 </span>
+
+
+                <!-- Pimeäverkko -->
+
 
                 <!-- Slideshow container -->
                 <div class="slideshow-container">
@@ -153,23 +201,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <a class="prev" onclick="plusSlides(-1)">
+                                <button type="button" class="prev" onclick="plusSlides(-1)"
+                                    aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
-                                </a>
+                                </button>
 
                                 <img src="../img/pimeaverkko.png" alt="Pimeäverkko">
                                 <!-- Next and previous buttons -->
 
-                                <a class="next" onclick="plusSlides(1)">
+                                <button type="button" class="next" onclick="plusSlides(1)"
+                                    aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
-                        <div class="numbertext">
-                            1 / Projekti
-                        </div>
                         <div class="Projekti-teksti">
-                            <h2>Pimeäverkko</h2>
+                            <h3>Pimeäverkko</h3>
                             <div class="projekti-sisalto">
                                 <p>
                                     Pimeäverkko on keskustelusovellus, jossa käyttäjät voivat luoda julkaisuja,
@@ -183,6 +230,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                     Projekti on toteutettu käyttäen HTML-, CSS- ja JavaScript-tekniikoita
                                     käyttöliittymän rakentamiseen sekä PHP:tä ja MySQL-tietokantaa
                                     palvelinpuolen toiminnallisuuksiin ja tietojen tallentamiseen.
+
+                                    <br><br>
+
+                                    Projektin aikana kehityin tyylittelyssä ja tietokannan toteuttamisessa.
                                 </p>
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
@@ -201,7 +252,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <p>PHP</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/logo-mysql-170x115.png" alt="">
+                                            <img src="../img/mysql.png" alt="">
                                             <p>MySQL</p>
                                         </span>
                                     </div>
@@ -218,6 +269,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
                         </div>
                     </div>
+
+
+                    <!-- Salibandyn -tulospalvelu -->
+
 
                     <div class="mySlides fade">
                         <div class="numbertext">
@@ -226,32 +281,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <a class="prev" onclick="plusSlides(-1)">
+                                <button type="button" class="prev" onclick="plusSlides(-1)"
+                                    aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
-                                </a>
+                                </button>
 
-                                <img src="../img/pimeaverkko.png" alt="Salibandyn tulospalvelu">
+                                <img src="../img/sahlyn.png" alt="Salibandyn tulospalvelu">
                                 <!-- Next and previous buttons -->
 
-                                <a class="next" onclick="plusSlides(1)">
+                                <button type="button" class="next" onclick="plusSlides(1)"
+                                    aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
-                        <div class="numbertext">
-                            2 / Projekti
-                        </div>
                         <div class="Projekti-teksti">
-                            <h2>Salibandyn tulospalvelu</h2>
+                            <h3>Salibandyn tulospalvelu</h3>
                             <div class="projekti-sisalto">
                                 <p>
-                                    salibandyn tulospalvelu on sivuston jonka avulla ylläpidetään ja
-                                    tilastoidaan pelejä.
+                                    Salibandyn tulospalvelu on sivusto, jonka avulla ylläpidetään ja
+                                    tilastoidaan pelejä. Käyttäjä pääsee näkemään pelattujen pelien tilastoja.
+                                    Ylläpitäjä lisää pelin maalit sivustolla ja pelin päätyttyä peli
+                                    tilastoidaan automaattisesti.
                                     <br><br>
 
                                     Projekti on toteutettu käyttäen HTML-, CSS- ja JavaScript-tekniikoita
                                     käyttöliittymän rakentamiseen sekä PHP:tä ja MySQL-tietokantaa
                                     palvelinpuolen toiminnallisuuksiin ja tietojen tallentamiseen.
+
+                                    <br><br>
+
+                                    Sivusto on tiimiprojekti. Olin projektin projektipäällikkö, sen lisäksi osuuteni oli
+                                    toteuttaa Pelitila-toiminnallisuus ja
+                                    tyylittely.
+
+                                    <br><br>
+
+                                    Projekti laajensi ymmärrystäni backendistä ja kuinka tietokanta toimii.
                                 </p>
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
@@ -270,11 +336,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <p>PHP</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/logo-mysql-170x115.png" alt="">
+                                            <img src="../img/mysql.png" alt="">
                                             <p>MySQL</p>
                                         </span>
                                     </div>
-                                    <span class="linkkiSivustolleKeskitys">
+                                    <!-- <span class="linkkiSivustolleKeskitys">
                                         <span class="linkkiSivustolleSivusto">
                                             <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
                                         </span>
@@ -282,11 +348,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <img src="../img/github.png" alt="">
                                             <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
                                         </span>
-                                    </span>
+                                    </span> -->
+                                    <p class="työnalla">Sivusto on työn alla.
+                                        <br>
+                                        Ei ole julkista GitHubia vielä.
+                                    </p>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+
+                    <!-- Godot tasohyppelypeli -->
+
 
                     <div class="mySlides fade">
                         <div class="numbertext">
@@ -295,41 +369,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-                                <a class="prev" onclick="plusSlides(-1)">
+                                <button type="button" class="prev" onclick="plusSlides(-1)"
+                                    aria-label="Edellinen projekti">
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
-                                </a>
+                                </button>
 
-                                <img src="../img/Screenshot 2026-12-16 191534.png" alt="Tasohyppely peli">
+                                <img src="../img/tasohyppelypeli.png" alt="Tasohyppelypeli">
                                 <!-- Next and previous buttons -->
 
-                                <a class="next" onclick="plusSlides(1)">
+                                <button type="button" class="next" onclick="plusSlides(1)"
+                                    aria-label="Seuraava projekti">
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
-                                </a>
+                                </button>
                             </div>
                         </div>
-                        <div class="numbertext">
-                            3 / Projekti
-                        </div>
                         <div class="Projekti-teksti">
-                            <h2>Tasohyppely peli</h2>
+                            <h3>Tasohyppelypeli</h3>
                             <div class="projekti-sisalto">
                                 <p>
-                                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-                                    ex sapien vitae pellentesque sem placerat. In id cursus mi pretium
-                                    tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
-                                    Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis
-                                    massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper
-                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                    inceptos himenaeos.
+                                    Tasohyppelypelissä pelaaja yrittää päästä tason loppuun asti kuolematta hirviöille
+                                    ja piikeille. Tasohyppelypeli on alkuaskeleeni peliohjelmointiin, ja siksi koen sen
+                                    tärkeäksi tuoda portfolioon.
                                     <br><br>
 
-                                    Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus
-                                    ex sapien vitae pellentesque sem placerat. In id cursus mi pretium
-                                    tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
-                                    Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis
-                                    massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper
-                                    vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra
-                                    inceptos himenaeos.
+                                    Projekti on toteutettu käyttäen Godot-pelimoottoria.
+                                    <br>
+                                    Koodikielenä on toiminut Godotin oma koodikieli GDScript.
+
+                                    <br><br>
+
+                                    Projekti on alkuaskeleeni peliohjelmointiin. Projektin aikana opin koodaamaan
+                                    GDScript-koodikielellä.
+
                                 </p>
                                 <div class="teknologiat-linkki">
                                     <div class="Teknologia">
@@ -338,7 +409,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <p>Godot</p>
                                         </span>
                                         <span class="TeknolgiaKuvaTeksti">
-                                            <img src="../img/1735748872gdscript16x9a640w360h.webp" alt="GDScript">
+                                            <img src="../img/gdscript.webp" alt="GDScript">
                                             <p>GDScript</p>
                                         </span>
                                     </div>
@@ -357,7 +428,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
             <article class="osaaminen" id="osaaminen">
-                <h1>Osaaminen</h1>
+                <h2 class="osio-otsikko">Osaaminen</h2>
 
                 <div class="osaaminen-grid">
 
@@ -388,7 +459,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/logo-mysql-170x115.png" alt="MySQL">
+                                <img src="../img/mysql.png" alt="MySQL">
                                 <span>MySQL</span>
                             </div>
 
@@ -398,7 +469,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Python-logo-notext.svg.webp" alt="Python">
+                                <img src="../img/python" alt="Python">
                                 <span>Python</span>
                             </div>
 
@@ -413,17 +484,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Figma-logo.svg.webp" alt="Figma">
+                                <img src="../img/Figma.webp" alt="Figma">
                                 <span>Figma</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Adobe_Photoshop_CC_icon.svg.webp" alt="Adobe Photoshop">
+                                <img src="../img/ps.webp" alt="Adobe Photoshop">
                                 <span>Adobe Photoshop</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/canva-icon-logo-symbol-free-png.webp" alt="Canva">
+                                <img src="../img/canva.webp" alt="Canva">
                                 <span>Canva</span>
                             </div>
 
@@ -448,7 +519,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/code-stable.png" alt="VisualStudioCode">
+                                <img src="../img/vsc.png" alt="VisualStudioCode">
                                 <span>Visual Studio Code</span>
                             </div>
 
@@ -458,41 +529,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <!-- Muotoilu ja työkalut -->
                     <div class="osaaminen-ryhma">
-                        <h3>Office sovellus</h3>
+                        <h3>Office-sovellukset</h3>
 
                         <div class="osaaminen-lista">
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Microsoft_Office_Word_(2025–present).svg.webp" alt="word">
+                                <img src="../img/word.webp" alt="word">
                                 <span>Word</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Microsoft_Office_Excel_(2025–present).svg.webp" alt="excel">
+                                <img src="../img/excel.webp" alt="excel">
                                 <span>Excel</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Microsoft_Office_PowerPoint_(2025–present).svg.webp" alt="Powerpoint">
+                                <img src="../img/powerpoint.webp" alt="Powerpoint">
                                 <span>Powerpoint</span>
                             </div>
 
                             <div class="osaaminen-kortti">
-                                <img src="../img/Microsoft_Office_Visio_(2019).svg.webp" alt="Visio">
+                                <img src="../img/visio.webp" alt="Visio">
                                 <span>Visio</span>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
             </article>
 
             <article id="koulutus">
-                <h1>Koulutus</h1>
-
+                <h2 class="osio-otsikko">Koulutus</h2>
                 <div class="Koulutu-tiedot-keskitys">
-
                     <div class="koulutus-tiedot">
                         <p class="koulutus-tila">KÄYNNISSÄ</p>
                         <h3>Samiedu</h3>
@@ -505,13 +572,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
 
                     <div class="koulutus-tiedot">
-                        <p class="koulutus-tila"> KÄYNNISSÄ</p>
+                        <p class="koulutus-tila">KÄYNNISSÄ</p>
                         <h3>Savonlinnan lyseon lukio</h3>
                         <p>Ylioppilastutkinto</p>
-                        <p class="Painopisteet"> Kemia, fysiikka, englanti, lyhyt matikka ja englanti.
+                        <p class="Painopisteet">Kemia, fysiikka, englanti, lyhyt matikka ja äidinkieli.
                         </p>
                     </div>
-
                 </div>
             </article>
 
@@ -521,8 +587,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <article class="Yhteydenotto-form" id="yhteydenotto">
 
                 <div class="yhteydenotto-otsikko">
-                    <h1 class="Ota-yhteytta">Ota yhteyttä</h1>
-                    <p>Ota yhteyttä sähköpostitse tai puhelimitse.</p>
+                    <h2 class="osio-otsikko">Ota yhteyttä</h2>
+                    <p>Jos sinulla on jokin viesti, kirjoita se alla olevaan lomakkeeseen</p>
                 </div>
 
                 <div class="yhteydenotto-sisalto">
@@ -530,7 +596,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <!-- Yhteydenottolomake -->
                     <div class="yhteydenotto-lomake">
 
-                        <form action="#yhteystiedot" method="POST">
+                        <form action="#yhteydenotto" method="POST">
+
+                            <!-- Honeypot (piilotettu botteja varten) -->
+                            <div class="form-ansa" aria-hidden="true">
+                                <label for="nettisivu">Älä täytä tätä kenttää</label>
+                                <input type="text" id="nettisivu" name="nettisivu" tabindex="-1" autocomplete="off">
+                            </div>
 
                             <!-- Nimi -->
                             <div class="form-kentta">
@@ -574,14 +646,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <!-- Onnistumisilmoitus -->
                             <?php if (!empty($onnistui)): ?>
                                 <p class="onnistui">
-                                    <?php echo $onnistui; ?>
+                                    <?php echo htmlspecialchars($onnistui, ENT_QUOTES, 'UTF-8'); ?>
                                 </p>
                             <?php endif; ?>
-
                         </form>
-
                     </div>
-
 
                     <!-- Yhteystiedot -->
                     <div class="yhteystiedot" id="yhteystiedot">
@@ -594,13 +663,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         </div>
 
                         <div class="yhteystieto">
-                            <h3>PUHELINNUMERO</h3>
-                            <a href="tel:+358456094448">
-                                +358 45 6094448
-                            </a>
-                        </div>
-
-                        <div class="yhteystieto">
                             <h3>SIJAINTI</h3>
                             <p>Savonlinna, Suomi</p>
                         </div>
@@ -609,11 +671,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             <h3>KIELET</h3>
                             <p>Suomi · englanti</p>
                         </div>
-
                     </div>
-
                 </div>
-
             </article>
         </section>
 
@@ -624,13 +683,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <p class="footer-copyright">
                     © 2026 Kaapo Kivijärvi. Kaikki oikeudet pidätetään.
                 </p>
-
-                <div class="footer-github">
-                    <a href="https://github.com/Kapelli" target="_blank" class="footer-github">
+                <div>
+                    <a href="https://github.com/Kapelli" target="_blank" rel="noopener" class="footer-github">
                         <img src="../img/github.png" alt="GitHub">
                         <span>GitHub</span>
                     </a>
                 </div>
+            </div>
         </footer>
     </main>
 

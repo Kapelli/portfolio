@@ -66,6 +66,7 @@ body {
 
 /* Näppäimistöllä liikkuvalle näkyvä reunus */
 a:focus-visible,
+button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
     outline: 2px solid var(--h1);
@@ -188,8 +189,8 @@ header {
     display: flex;
     flex-direction: row;
     align-items: center;
-    padding-bottom: 50px;
-    padding-top: 50px;
+    padding-bottom: 100px;
+    padding-top: 100px;
 }
 
 .HeaderNimi {
@@ -274,7 +275,8 @@ Projektit
     margin-bottom: 30px;
 }
 
-h1 {
+h1,
+.osio-otsikko {
     margin: 0 0 30px 0;
     font-size: var(--valiostikko);
     font-family: var(--mainfont);
@@ -287,7 +289,8 @@ article {
     border-bottom: 1px solid var(--darkgray);
 }
 
-h2 {
+h2,
+.Projekti-teksti h3 {
     margin: 20px 0;
     font-size: var(--valiotsikko2);
     font-family: var(--mainfont);
@@ -408,6 +411,8 @@ SLIDESHOW
     border: 1px solid var(--reunus);
     transition: 0.3s ease-out;
     user-select: none;
+    padding: 0;
+    font-family: inherit;
 }
 
 .prev:hover,
@@ -444,7 +449,7 @@ SLIDESHOW
 }
 
 
-.Projekti-teksti h2 {
+.Projekti-teksti h3 {
     color: var(--h2);
 }
 
@@ -627,6 +632,11 @@ SLIDESHOW
 }
 
 
+.työnalla{
+    color: white;
+}
+
+
 /*-----------------------------------------
 
 OSAAMINEN
@@ -767,7 +777,7 @@ YHTEYDENOTTO
     border-bottom: none;
 }
 
-.yhteydenotto-otsikko h1 {
+.yhteydenotto-otsikko .osio-otsikko {
     font-size: 4em;
     line-height: 1.1;
 }
@@ -840,6 +850,15 @@ YHTEYDENOTTO
     border-bottom: 1px solid var(--h1);
 }
 
+
+/* Honeypot-kenttä pois näkyvistä (botit täyttävät sen) */
+.form-ansa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
 
 .laheta-painike {
     align-self: flex-start;
@@ -1082,7 +1101,7 @@ RESPONSIIVISUUS
         gap: 40px;
     }
 
-    .yhteydenotto-otsikko h1 {
+    .yhteydenotto-otsikko .osio-otsikko {
         font-size: 2.5em;
     }
 
