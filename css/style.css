@@ -388,7 +388,104 @@ SLIDESHOW
 
 
 
+/*-----------------------------------------
 
+OSAAMINEN
+
+-----------------------------------------*/
+
+.osaaminen {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* Koko osaamisosion ruudukko */
+.osaaminen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    column-gap: 5%;
+    row-gap: 70px;
+
+    margin-top: 25px;
+}
+
+/* Yksittäinen osaamisryhmä */
+.osaaminen-ryhma {
+    border-top: 1px solid var(--darkgray);
+    padding-top: 22px;
+}
+
+/* Ryhmän otsikko */
+.osaaminen-ryhma h3 {
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 1.1em;
+    font-weight: 700;
+
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* Teknologiakorttien asettelu */
+.osaaminen-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Yksittäinen kortti */
+.osaaminen-kortti {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 12px 18px;
+
+    border: 1px solid var(--darkgray);
+    border-radius: 10px;
+
+    color: var(--text);
+    font-family: var(--mainfont);
+    font-size: 0.95em;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+/* Teknologian logo */
+.osaaminen-kortti img {
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+    border: none;
+}
+
+/* Hover-efekti */
+.osaaminen-kortti:hover {
+    border-color: var(--h1);
+    transform: translateY(-3px);
+    background-color: rgba(148, 96, 243, 0.08);
+}
+
+
+/*-----------------------------------------
+
+RESPONSIIVISUUS
+
+-----------------------------------------*/
+
+@media (max-width: 700px) {
+
+    .osaaminen-grid {
+        grid-template-columns: 1fr;
+        row-gap: 45px;
+    }
+
+}
 
 
 
@@ -400,27 +497,49 @@ KOULUTUS
 
 .Koulutu-tiedot-keskitys {
     display: flex;
-    gap: 300px;
+    gap: 200px;
 }
 
-.Koulutu-tiedot-keskitys h3 {
+.koulutus-tiedot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.koulutus-tiedot h3 {
     color: var(--text);
     font-family: var(--mainfont);
+    font-size: 1.1em;
+    font-weight: 700;
+    margin: 0;
 }
 
-.Koulutu-tiedot-keskitys h4 {
+.koulutus-tiedot p {
     color: var(--text);
     font-family: var(--mainfont);
+    font-size: 1em;
+    margin: 0;
 }
 
-.Koulutu-tiedot-keskitys p {
-    color: var(--text);
-    font-family: var(--mainfont);
+.koulutus-tiedot .koulutus-tila {
+    color: var(--h1);
+    font-size: 0.85em;
+    font-weight: 700;
+    margin-bottom: 0;
+    font-size: 0.67em;
+    font-weight: 300;
 }
 
-ol {
-    text-decoration: none;
+.koulutus-tiedot .Painopisteet {
+    color:var(--gray);
+    font-size: 0.85em;
+    font-weight: 700;
+    margin-bottom: 0;
+    margin-top: 10px;
+    font-weight: 400;
 }
+
+
 
 
 

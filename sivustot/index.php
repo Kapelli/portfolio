@@ -353,47 +353,148 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
+                <article class="osaaminen">
+                    <h1>Osaaminen</h1>
+
+                    <div class="osaaminen-grid">
+
+                        <!-- Verkkokehitys ja käyttöliittymät -->
+                        <div class="osaaminen-ryhma">
+                            <h3>Frontend ja backend</h3>
+
+                            <div class="osaaminen-lista">
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/html.png" alt="HTML">
+                                    <span>HTML</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/css.png" alt="CSS">
+                                    <span>CSS</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/js.png" alt="JavaScript">
+                                    <span>JavaScript</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/programing.png" alt="PHP">
+                                    <span>PHP</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/logo-mysql-170x115.png" alt="MySQL">
+                                    <span>MySQL</span>
+                                </div>
+
+                            </div>
+                        </div>
 
 
+                        <!-- Ohjelmistokehykset ja palvelut -->
+                        <div class="osaaminen-ryhma">
+                            <h3>Visuaalinen toteutus</h3>
+
+                            <div class="osaaminen-lista">
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/figma.png" alt="Figma">
+                                    <span>Figma</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/photoshop.png" alt="Adobe Photoshop">
+                                    <span>Adobe Photoshop</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/canva.png" alt="Canva">
+                                    <span>Canva</span>
+                                </div>
+
+                            </div>
+                        </div>
 
 
-                <article>
-                    <h1>
-                        Osaaminen
-                    </h1>
+                        <!-- Data ja kehitystyökalut -->
+                        <div class="osaaminen-ryhma">
+                            <h3>Tietokanta ja kehitystyökalut</h3>
+
+                            <div class="osaaminen-lista">
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/github.png" alt="GitHub">
+                                    <span>GitHub</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/Git.png" alt="Git">
+                                    <span>Git</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/code-stable.png" alt="VisualStudioCode">
+                                    <span>Visual Studio Code</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Muotoilu ja työkalut -->
+                        <div class="osaaminen-ryhma">
+                            <h3>Office sovellus</h3>
+
+                            <div class="osaaminen-lista">
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/word.png" alt="word">
+                                    <span>Word</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/Excel.png" alt="excel">
+                                    <span>Excel</span>
+                                </div>
+
+                                <div class="osaaminen-kortti">
+                                    <img src="../img/Powerpoint.png" alt="Powerpoint">
+                                    <span>Powerpoint</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
                 </article>
 
-
-
                 <article>
-
                     <h1>Koulutus</h1>
+
                     <div class="Koulutu-tiedot-keskitys">
-                        <span class="koulutus-tiedot">
-                            <h3>Ammattikoulu</h3>
-                            <ol>
-                                <li>
-                                    <p>Käynnissä</p>
-                                    <h4>Samiedu</h3>
-                                        <p>Tieto- ja viestintätekniikka</p>
-                                        <p>Ohjelmistokehittäjä</p>
-                                </li>
-                            </ol>
-                        </span>
-                        <span class="koulutus-tiedot">
-                            <h3>Lukio</h3>
-                            <ol>
-                                <li>
-                                    <p>Käynnissä</p>
-                                    <h4>Savonlinna Lyseon Lukio</h3>
-                                        <p>Ylioppilastutkinto</p>
-                                </li>
-                            </ol>
-                        </span>
+
+                        <div class="koulutus-tiedot">
+                            <p class="koulutus-tila">KÄYNNISSÄ</p>
+                            <h3>Samiedu</h3>
+                            <p>Tieto- ja viestintätekniikka</p>
+                            <p>Ohjelmistokehittäjä</p>
+                            <p class="Painopisteet">Painopisteet: Verkkosivut, tietokanta, visuaalinen toteutus.
+                                <br>
+                                Ohjelmistokehittäjänä toiminen.
+                            </p>
+                        </div>
+
+                        <div class="koulutus-tiedot">
+                            <p class="koulutus-tila"> KÄYNNISSÄ</p>
+                            <h3>Savonlinnan lyseon lukio</h3>
+                            <p>Ylioppilastutkinto</p>
+                            <p class="Painopisteet"> Kemia, fysiikka, englanti, lyhyt matikka ja englanti.
+                            </p>
+                        </div>
+
                     </div>
-
-
-
                 </article>
 
 
