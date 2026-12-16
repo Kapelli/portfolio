@@ -1,11 +1,16 @@
 <div class="Navbar">
     <div class="NavbarNimi">
-        <a href="index.php">Kaapo</a>
+        <a href="#top">Kaapo Kivijärvi</a>
     </div>
-    <div class="NavbarSisalto">
-        <a href="index.php">Työnäytteet</a>
-        <a href="index.php">Osaaminen</a>
-        <a href="index.php">Tausta</a>
-        <a href="index.php">Yhteystiedot</a>
+    <button class="NavbarBurger" type="button" aria-label="Avaa valikko" aria-expanded="false" aria-controls="navbar-valikko">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="NavbarSisalto" id="navbar-valikko">
+        <a href="#projektit">Projektit</a>
+        <a href="#osaaminen">Osaaminen</a>
+        <a href="#koulutus">Koulutus</a>
+        <a href="#yhteystiedot">Yhteystiedot</a>
     </div>
 </div>
