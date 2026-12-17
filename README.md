@@ -34,7 +34,7 @@ js/          JavaScript
 1. Asenna PHP ja MySQL, esimerkiksi XAMPP.
 2. Tuo `database/portfolio.sql` phpMyAdminiin.
 3. Kopioi `config/config.example.php` nimellä `config/config.php` ja täytä tietokannan tiedot.
-4. Avaa `public/index.php` palvelimen kautta, esimerkiksi `http://localhost/.../public/index.php`.
+4. Avaa `index.php` palvelimen kautta, esimerkiksi `http://localhost/.../index.php`.
 
 ## Huomio
 
