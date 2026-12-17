@@ -334,19 +334,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <p>MySQL</p>
                                         </span>
                                     </div>
-                                    <!-- <span class="linkkiSivustolleKeskitys">
+                                    <span class="linkkiSivustolleKeskitys">
                                         <span class="linkkiSivustolleSivusto">
-                                            <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
+                                            <a href="https://sahlytulos.infinityfree.io">Sivustolle</a>
                                         </span>
                                         <span class="linkkiSivustolle">
                                             <img src="img/github.png" alt="">
-                                            <a href="https://github.com/Kapelli/pime-verkko/">GitHub</a>
+                                            <a href="https://github.com/Kapelli/Sahlyn-tulospalvelu">GitHub</a>
                                         </span>
-                                    </span> -->
-                                    <p class="työnalla">Sivusto on työn alla.
-                                        <br>
-                                        Ei ole julkista GitHubia vielä.
-                                    </p>
+                                    </span>
                                 </div>
                             </div>
                         </div>
