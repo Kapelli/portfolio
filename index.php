@@ -118,12 +118,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kaapo Kivijärvi | Portfolio</title>
-<<<<<<< HEAD
-    <meta name="description"
-        content="Kaapo Kivijärven portfolio: verkkosivuprojekteja, osaaminen ja koulutus. Tieto- ja viestintätekniikan opiskelija Savonlinnasta.">
-=======
     <meta name="description" content="Kaapo Kivijärven portfolio: verkkosivuprojekteja, osaaminen ja koulutus. Tieto- ja viestintätekniikan opiskelija Savonlinnasta.">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,12 +159,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="HeaderTeksti">
                 <p class="TietoaTeksti">
                     Hei! Olen Kaapo Kivijärvi. Olen 18-vuotias tieto- ja viestintätekniikan opiskelija Savonlinnasta.
-<<<<<<< HEAD
-                    Toteutan verkkosivuja sekä frontend- että backend-puolella. Frontend-kehityksessä käytän HTML-, CSS-
-                    ja
-=======
                     Toteutan verkkosivuja sekä frontend- että backend-puolella. Frontend-kehityksessä käytän HTML-, CSS- ja
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                     JavaScript-teknologioita, kun taas backend-puolella hyödynnän PHP:tä ja MySQL-tietokantoja. Olen
                     myös
                     perehtynyt toteuttamaan pieniä projekteja käyttäen Python-koodikieltä.
@@ -209,24 +199,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-<<<<<<< HEAD
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
-=======
                                 <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
                                 <img src="img/pimeaverkko.png" alt="Pimeäverkko">
                                 <!-- Next and previous buttons -->
 
-<<<<<<< HEAD
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
-=======
                                 <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
@@ -297,24 +277,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-<<<<<<< HEAD
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
-=======
                                 <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
                                 <img src="img/sahlyn.png" alt="Salibandyn tulospalvelu">
                                 <!-- Next and previous buttons -->
 
-<<<<<<< HEAD
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
-=======
                                 <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
@@ -364,17 +334,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                             <p>MySQL</p>
                                         </span>
                                     </div>
-<<<<<<< HEAD
-                                    <span class="linkkiSivustolleKeskitys">
-                                        <span class="linkkiSivustolleSivusto">
-                                            <a href="https://sahlytulos.infinityfree.io">Sivustolle</a>
-                                        </span>
-                                        <span class="linkkiSivustolle">
-                                            <img src="img/github.png" alt="">
-                                            <a href="https://github.com/Kapelli/Sahlyn-tulospalvelu">GitHub</a>
-                                        </span>
-                                    </span>
-=======
                                     <!-- <span class="linkkiSivustolleKeskitys">
                                         <span class="linkkiSivustolleSivusto">
                                             <a href="https://pimea-verkko.freepage.cc/">Sivustolle</a>
@@ -388,7 +347,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         <br>
                                         Ei ole julkista GitHubia vielä.
                                     </p>
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                 </div>
                             </div>
                         </div>
@@ -405,24 +363,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <div class="slideshow-sisalto">
 
                             <div class="seuraavanappi">
-<<<<<<< HEAD
-                                <button type="button" class="prev" onclick="plusSlides(-1)"
-                                    aria-label="Edellinen projekti">
-=======
                                 <button type="button" class="prev" onclick="plusSlides(-1)" aria-label="Edellinen projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-vasen">&#10094;</span>
                                 </button>
 
                                 <img src="img/tasohyppelypeli.png" alt="Tasohyppelypeli">
                                 <!-- Next and previous buttons -->
 
-<<<<<<< HEAD
-                                <button type="button" class="next" onclick="plusSlides(1)"
-                                    aria-label="Seuraava projekti">
-=======
                                 <button type="button" class="next" onclick="plusSlides(1)" aria-label="Seuraava projekti">
->>>>>>> 96cf43756513175e3fe1774b914e7d236422bd50
                                     <span class="nuoli-animaatio-oikea">&#10095;</span>
                                 </button>
                             </div>
