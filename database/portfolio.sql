@@ -3,11 +3,6 @@
 
 -- Jos tietokanta on jo luotu hostingin hallintapaneelista, poista CREATE DATABASE- ja USE-rivit
 -- ja valitse oma tietokanta phpMyAdminissa ennen tuontia.
-CREATE DATABASE IF NOT EXISTS `portfolio`
-DEFAULT CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
-
-USE `portfolio`;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
